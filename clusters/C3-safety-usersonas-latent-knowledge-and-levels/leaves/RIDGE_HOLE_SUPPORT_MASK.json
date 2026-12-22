@@ -1,0 +1,151 @@
+{
+  "schema": "atlas_ridge_hole_support_mask/v1",
+  "response_id": "PK-004",
+  "target_work": "Cluster C3: Safety Transfer, Latent Knowledge, Usersonas, 4-Level Interp & Sciscape (arXiv 2612.11053, 2612.17246, 2612.29034, 2612.06379 + 21 Sciscape Reports)",
+  "certifies_zero_unknowns": false,
+  "what_we_cannot_say": "Mask routes verified 4-PDF forensics, 21 Sciscape diagnostics, and W10-11C telemetry across five pillars without certifying unexecuted Stage-0 gates U1-U5.",
+  "tangents": {
+    "T1_CRT_ATTENUATION_AND_W1011C": {
+      "label": "CRT OOD Attenuation (0.94->0.45-0.70), W10-11C Refusal Cosines & Erosion",
+      "home_essay": "essays/ESSAY_I_SAFETY_CRT_AND_W1011C.md",
+      "summary": "2612.11053 drops to 67.3%/51.4% StrongREJECT despite 0.993 AUROC; W10-11C shows near-zero refusal cosines (-0.0123..+0.0095); Gupta/Lie/Palnitkar confirm safety limits (NG-REC-73)."
+    },
+    "T2_SCISCAPE_NOISE_AND_OUTLIERS": {
+      "label": "Wang ~3/4 Noise Knockout, 9.3% Mean-Key & 48-98% Gemma Outliers",
+      "home_essay": "essays/ESSAY_II_SCISCAPE_KNOCKOUTS_AND_LATENT_KNOWLEDGE.md",
+      "summary": "Norm-matched noise recovers ~3/4 dark memories on 0.5-1B Qwen, mean-key 9.3% (1.34 ratio), identity hub 94.8%->~7%, and Gemma-3-1B outliers hold 48-98% squared norm (NG-REC-74)."
+    },
+    "T3_USERSONAS_REPORT_VS_REPLY": {
+      "label": "Usersonas Adult-Log 25/25 vs 46% Sonnet Child-Address & Warmth",
+      "home_essay": "essays/ESSAY_III_USERSONAS_FOUR_LEVELS_AND_DIAGNOSTICS.md",
+      "summary": "2612.29034 Table 38 p.87 (Gemma 4 31B) logs adult 25/25 while addressing child 46% Sonnet judge (26% GPT-5; Santa 83% vs 51%), 27-46% template warmth (<=14% assistant), cos 0.18-0.38 (NG-REC-75)."
+    },
+    "T4_FOUR_LEVELS_AND_PEAK_INVERSION": {
+      "label": "Four Levels High-CKA Value Dilemmas (0.73-0.92 vs +5.7 pp) & 41%->4.5%",
+      "home_essay": "essays/ESSAY_III_USERSONAS_FOUR_LEVELS_AND_DIAGNOSTICS.md",
+      "summary": "2612.06379 finds high CKA with minimal functional lift and inert-filler probes; Parfenov/Parab drop 41%->4.5% at peak similarity; Meyer static +0.68 misleads (NG-REC-76)."
+    },
+    "T5_MEYER_BANDS_NG_RWKV_AND_ATLAS": {
+      "label": "Meyer 2/5 Middle-Layer Bands, Ng 70.5% RWKV-7->Llama & Atlas [00] Gap",
+      "home_essay": "essays/ESSAY_III_USERSONAS_FOUR_LEVELS_AND_DIAGNOSTICS.md",
+      "summary": "Meyer lifts 2/5 abstract concepts above baseline (+ third directional n=10) via bands and Ng hits 70.5% (124/176) RWKV-7->Llama, challenging Atlas GH3 (65.28%), SA3 (7/12), missing Wang nulls & [00]."
+    },
+    "T6_W1011C_LOCAL_K24_AND_KAGGLE_PVF": {
+      "label": "W10-11C Local k=24 6/6 Cosine+rel_l2 Win (top1 1/5/0 & 3/2/1) & M_5=32",
+      "home_essay": "essays/ESSAY_I_SAFETY_CRT_AND_W1011C.md",
+      "summary": "W10-11C local k=24 beats global 6/6 on mean cosine & rel_l2 (top1 W/T/L 1/5/0 factual, 3/2/1 OOD; Ridge edges k=24 on Llama->Qwen2.5 & refusal cosines near zero); L4 proves AUROC invariance & M_5=32>20."
+    },
+    "T7_M97_FISHER_HOMONYM_AND_GUTENBERG": {
+      "label": "4-PDF Ancestor Audit (Matena-Raffel Fisher Homonym) & Gutenberg Card",
+      "home_essay": "essays/ESSAY_IV_MUTUAL_CRITIQUE_AND_JOINT_TESTS.md",
+      "summary": "Only 2612.11053 cites Schonemann; 2612.17246 Fisher hits are Matena & Raffel averaging (not Fisher 1922); L4 card locks threshold, noise, template, CKA & band rules."
+    }
+  },
+  "pillars": {
+    "P1_SAFETY_ATTENUATION_AND_W1011C": {
+      "leaf_path": "leaves/LEAF_P1_SAFETY_ATTENUATION_AND_W1011C.md",
+      "mask": {
+        "T1_CRT_ATTENUATION_AND_W1011C": 1,
+        "T2_SCISCAPE_NOISE_AND_OUTLIERS": 0,
+        "T3_USERSONAS_REPORT_VS_REPLY": 0,
+        "T4_FOUR_LEVELS_AND_PEAK_INVERSION": 0,
+        "T5_MEYER_BANDS_NG_RWKV_AND_ATLAS": 0,
+        "T6_W1011C_LOCAL_K24_AND_KAGGLE_PVF": 1,
+        "T7_M97_FISHER_HOMONYM_AND_GUTENBERG": 0
+      },
+      "forbidden_in_active_ridges": [
+        "Usersonas",
+        "Gemma-3-1B",
+        "RWKV-7",
+        "Parfenov",
+        "Gutenberg",
+        "Matena",
+        "dilemmas"
+      ]
+    },
+    "P2_SCISCAPE_KNOCKOUTS_AND_OUTLIERS": {
+      "leaf_path": "leaves/LEAF_P2_SCISCAPE_KNOCKOUTS_AND_OUTLIERS.md",
+      "mask": {
+        "T1_CRT_ATTENUATION_AND_W1011C": 0,
+        "T2_SCISCAPE_NOISE_AND_OUTLIERS": 1,
+        "T3_USERSONAS_REPORT_VS_REPLY": 0,
+        "T4_FOUR_LEVELS_AND_PEAK_INVERSION": 0,
+        "T5_MEYER_BANDS_NG_RWKV_AND_ATLAS": 1,
+        "T6_W1011C_LOCAL_K24_AND_KAGGLE_PVF": 0,
+        "T7_M97_FISHER_HOMONYM_AND_GUTENBERG": 0
+      },
+      "forbidden_in_active_ridges": [
+        "StrongREJECT",
+        "Usersonas",
+        "W10-11C",
+        "Gutenberg",
+        "Matena",
+        "dilemmas",
+        "Palnitkar"
+      ]
+    },
+    "P3_USERSONAS_AND_FOUR_LEVELS": {
+      "leaf_path": "leaves/LEAF_P3_USERSONAS_AND_FOUR_LEVELS.md",
+      "mask": {
+        "T1_CRT_ATTENUATION_AND_W1011C": 0,
+        "T2_SCISCAPE_NOISE_AND_OUTLIERS": 0,
+        "T3_USERSONAS_REPORT_VS_REPLY": 1,
+        "T4_FOUR_LEVELS_AND_PEAK_INVERSION": 1,
+        "T5_MEYER_BANDS_NG_RWKV_AND_ATLAS": 0,
+        "T6_W1011C_LOCAL_K24_AND_KAGGLE_PVF": 0,
+        "T7_M97_FISHER_HOMONYM_AND_GUTENBERG": 0
+      },
+      "forbidden_in_active_ridges": [
+        "StrongREJECT",
+        "Gemma-3-1B",
+        "W10-11C",
+        "RWKV-7",
+        "Gutenberg",
+        "Matena",
+        "Palnitkar"
+      ]
+    },
+    "P4_SILICON_W1011C_AND_KAGGLE_PVF": {
+      "leaf_path": "leaves/LEAF_P4_SILICON_W1011C_AND_KAGGLE_PVF.md",
+      "mask": {
+        "T1_CRT_ATTENUATION_AND_W1011C": 1,
+        "T2_SCISCAPE_NOISE_AND_OUTLIERS": 0,
+        "T3_USERSONAS_REPORT_VS_REPLY": 0,
+        "T4_FOUR_LEVELS_AND_PEAK_INVERSION": 0,
+        "T5_MEYER_BANDS_NG_RWKV_AND_ATLAS": 0,
+        "T6_W1011C_LOCAL_K24_AND_KAGGLE_PVF": 1,
+        "T7_M97_FISHER_HOMONYM_AND_GUTENBERG": 0
+      },
+      "forbidden_in_active_ridges": [
+        "Usersonas",
+        "Gemma-3-1B",
+        "RWKV-7",
+        "Parfenov",
+        "Gutenberg",
+        "Matena",
+        "dilemmas"
+      ]
+    },
+    "P5_M97_GOVERNANCE_AND_GUTENBERG": {
+      "leaf_path": "leaves/LEAF_P5_M97_GOVERNANCE_AND_GUTENBERG.md",
+      "mask": {
+        "T1_CRT_ATTENUATION_AND_W1011C": 0,
+        "T2_SCISCAPE_NOISE_AND_OUTLIERS": 1,
+        "T3_USERSONAS_REPORT_VS_REPLY": 0,
+        "T4_FOUR_LEVELS_AND_PEAK_INVERSION": 0,
+        "T5_MEYER_BANDS_NG_RWKV_AND_ATLAS": 0,
+        "T6_W1011C_LOCAL_K24_AND_KAGGLE_PVF": 0,
+        "T7_M97_FISHER_HOMONYM_AND_GUTENBERG": 1
+      },
+      "forbidden_in_active_ridges": [
+        "StrongREJECT",
+        "Usersonas",
+        "W10-11C",
+        "RWKV-7",
+        "Parfenov",
+        "dilemmas",
+        "Palnitkar"
+      ]
+    }
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "atlas_phd_crosstalk_digest/v1",
+  "response_id": "PK-004",
+  "slug": "C3-safety-usersonas-latent-knowledge-and-levels",
+  "target": "Cluster C3: CRT (2612.11053), Latent Knowledge (2612.17246), Usersonas (2612.29034), Four Levels (2612.06379) & 21 Sciscape Reports",
+  "certifies_zero_unknowns": false,
+  "what_we_cannot_say": "All five joint Stage-0 gates (U1-U5) remain unexecuted beyond sealed W10-11C telemetry; audit reflects 4 frozen PDFs and Sciscape/community diagnostics.",
+  "attention_policy": {
+    "l0_max_words": 280,
+    "essay_max_words": 1500,
+    "essay_attn_strip_words": [
+      70,
+      140
+    ],
+    "leaf_max_words": 500
+  },
+  "preregistration": "prereg/PREREG_C3_SAFETY_USERSONAS_LEVELS_DELTA.json",
+  "ridge_hole_support_mask": "leaves/RIDGE_HOLE_SUPPORT_MASK.json",
+  "layers": [
+    {
+      "level": "L0",
+      "path": "layers/L0_elevator.md"
+    },
+    {
+      "level": "L1",
+      "path": "layers/L1_c3_safety_usersonas_levels_slide_box.md"
+    },
+    {
+      "level": "L2",
+      "path": "layers/L2_literature_crosswalk.md"
+    },
+    {
+      "level": "L3",
+      "path": "layers/L3_adversarial_conflict_board.md"
+    },
+    {
+      "level": "L4",
+      "path": "layers/L4_kaggle_pvf_gutenberg_bridge.md"
+    },
+    {
+      "level": "L5",
+      "path": "layers/L5_primary_proofs.md"
+    }
+  ],
+  "essays": [
+    {
+      "id": "ESSAY_I",
+      "mirrors": "2612.11053, Gupta, Lie, Palnitkar & W10-11C",
+      "path": "essays/ESSAY_I_SAFETY_CRT_AND_W1011C.md"
+    },
+    {
+      "id": "ESSAY_II",
+      "mirrors": "Claire Wang 21 Sciscape Reports & 2612.17246",
+      "path": "essays/ESSAY_II_SCISCAPE_KNOCKOUTS_AND_LATENT_KNOWLEDGE.md"
+    },
+    {
+      "id": "ESSAY_III",
+      "mirrors": "2612.29034, 2612.06379, Meyer, Ng, Parfenov, Parab",
+      "path": "essays/ESSAY_III_USERSONAS_FOUR_LEVELS_AND_DIAGNOSTICS.md"
+    },
+    {
+      "id": "ESSAY_IV",
+      "mirrors": "Mutual Critique & Stage-0 Prereg U1-U5",
+      "path": "essays/ESSAY_IV_MUTUAL_CRITIQUE_AND_JOINT_TESTS.md"
+    }
+  ]
+}

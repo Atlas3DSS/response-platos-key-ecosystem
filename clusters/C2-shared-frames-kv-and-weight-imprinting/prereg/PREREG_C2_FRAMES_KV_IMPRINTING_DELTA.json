@@ -1,0 +1,98 @@
+{
+  "schema": "atlas_nonflat_replication_prereg/v1",
+  "response_id": "PK-003",
+  "status": "STAGE_0_PRE_REGISTERED_NOT_YET_EXECUTED",
+  "certifies_zero_unknowns": false,
+  "what_we_cannot_say": "All five joint Stage-0 gates (U1-U5) remain unexecuted beyond sealed W10-11E/F/G V100 runs (att-f5c0a4fd); M_0 = 1.0.",
+  "target_work": {
+    "title": "Cluster C2: Unified Coordinate Frames, KV Swarms & Weight Imprinting (2 arXiv PDFs + Vernij + Ide)",
+    "lead_arxiv": "arXiv:2612.09098",
+    "cluster_arxiv_ids": [
+      "2612.09098",
+      "2612.08683"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.09098",
+    "pdf_sha256": "05fe032a18a8f00f28d7518089de4075bb6260836ecb6f06951f42b0127d1c04",
+    "pdf_pages": 40,
+    "pdf_bytes": 1014796,
+    "cluster_pdfs": [
+      {
+        "slug": "arxiv_2612.09098",
+        "pages": 40,
+        "bytes": 1014796,
+        "sha256": "05fe032a18a8f00f28d7518089de4075bb6260836ecb6f06951f42b0127d1c04",
+        "url": "https://arxiv.org/pdf/2612.09098"
+      },
+      {
+        "slug": "arxiv_2612.08683",
+        "pages": 18,
+        "bytes": 490786,
+        "sha256": "ede920cf15c967ff7d5e6ac96d027bc9ffbd3d236c769fc65d16fadcbc903c7e",
+        "url": "https://arxiv.org/pdf/2612.08683"
+      },
+      {
+        "slug": "code_vernij_platos_imprint_pdf",
+        "pages": 6,
+        "bytes": 314162,
+        "sha256": "e776bee3f59e4abeb38fd9bfd00bac96ad8dd4479a4fedd97a8fd628482b1722",
+        "url": "https://divergentlabs.xyz/papers/platos-imprint.pdf"
+      },
+      {
+        "slug": "writeup_ide_weight_edits_pdf",
+        "pages": 60,
+        "bytes": 3772886,
+        "sha256": "3c04beedcdf886711056d291ffcca65f427d66a31ca79b3dffa20fc6efd7852e",
+        "url": "https://kohsukeide.github.io/blog/posts/weight-edit-files/assets/weight-edits.pdf"
+      }
+    ]
+  },
+  "inherited_nogood_range": "NG-REC-01..68",
+  "new_nogoods": [
+    "NG-REC-69",
+    "NG-REC-70",
+    "NG-REC-71",
+    "NG-REC-72"
+  ],
+  "delta_reporting_contract": {
+    "zero_fabricated_numbers": true,
+    "ville_e_value_stage0": 1.0,
+    "alpha_anytime": 0.05
+  },
+  "locked_falsification_gates": [
+    {
+      "gate_id": "U1",
+      "chapter": "2612.09098, Wang Sciscape, Ulukaya vs Atlas LTPH & W10-11F",
+      "metric": "Entity-disjoint GPA and local-tangent hub retention vs model-free identity and Gaussian references across in-domain and OOD calibration splits",
+      "falsifies_target_if": "Disjoint-anchor GPA fails to beat identity/Gaussian references by >= +20 pp or drops > 20 pp under OOD calibration shift.",
+      "falsifies_atlas_if": "Atlas O(M) hub fails to beat model-free identity reference on disjoint facts or fails to narrow W10-11F's 0.7563 -> 0.5726 OOD drop."
+    },
+    {
+      "gate_id": "U2",
+      "chapter": "2612.08683, Chamberlain knlp vs W10-11E",
+      "metric": "Unequal-width GQA (1024 -> 512) RoPE-shifted KV translation vs exact 16 copied words alone on HotpotQA, MBPP-gen, HumanEval, and GSM8K",
+      "falsifies_target_if": "Words-Before-KV fails Ville M_t >= 20 over 16 copied words alone or global Procrustes stays rel_l2 >= 1.0 under RoPE shift.",
+      "falsifies_atlas_if": "Local-tangent RoPE-aware KV translation fails top1_retrieval >= 0.50 or fails to beat 16 copied words alone on live generation."
+    },
+    {
+      "gate_id": "U3",
+      "chapter": "Vernij Plato's Imprint, Ide Weight Edits, Palnitkar vs Atlas Wall 5",
+      "metric": "Permuted-donor control and protected-neighbor coding/blank-slot regressions across Woodbury edits, zero-grad rotations, and simplex adapters",
+      "falsifies_target_if": "Permuted-donor edits match real unseen-relation gains within 5 pp or math/fact imprinting degrades held-out coding > 2.0 pp across families.",
+      "falsifies_atlas_if": "Convex simplex adapter composition (K >= 3) exceeds +0.5 nats KL drift or loses > 2.0 pp on protected capabilities."
+    },
+    {
+      "gate_id": "U4",
+      "chapter": "TransLatent vs Atlas LTPH [00] full-byte showdown",
+      "metric": "Full serialized byte cost (core plus basis matrices) vs live cross-family next-token loss recovery and blind lm_head steering",
+      "falsifies_target_if": "Global TransLatent maps require > 100x full serialized bytes (incl. bases) of a multi-chart local atlas at matched live perplexity (<= 1% gap).",
+      "falsifies_atlas_if": "Atlas LTPH fails to close [00] live decoding (>= 85% next-token gap recovery) once basis matrices are billed in full byte counts."
+    },
+    {
+      "gate_id": "U5",
+      "chapter": "W10-11G 3.000 bpw PTQ & FFN-skip knees across C2 & Atlas",
+      "metric": "Multi-donor hub and weight-imprint stability under 3.000 bpw WHT64+8-gon PTQ and 25% mid-layer FFN skip on Qwen3.5-4B and Llama-3-3B",
+      "falsifies_target_if": "Continuous GPA or Woodbury imprints degrade > 15 pp on 3.000 bpw Llama-3-3B relative to BF16.",
+      "falsifies_atlas_if": "Quantized local tangent hubs amplify Llama-3-3B's KL=1.6602 PTQ cliff by > 10% or fail <= 1.0 pp INT4 drop on live steering."
+    }
+  ]
+}

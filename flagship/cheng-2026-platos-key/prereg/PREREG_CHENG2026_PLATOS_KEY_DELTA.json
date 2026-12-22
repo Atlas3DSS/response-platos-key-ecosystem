@@ -1,0 +1,75 @@
+{
+  "schema": "atlas_nonflat_replication_prereg/v1",
+  "response_id": "PK-001",
+  "status": "STAGE_0_PRE_REGISTERED_NOT_YET_EXECUTED",
+  "certifies_zero_unknowns": false,
+  "what_we_cannot_say": "All five joint gates (U1-U5) are locked at Stage-0 (M_0 = 1.0); zero new Wikidata 8,800-fact live-steering runs have executed inside this package.",
+  "target_work": {
+    "title": "Plato's Key: The Shared Geometry of Language Models",
+    "authors": [
+      "Vivien Cheng",
+      "Jerry Liu",
+      "Stuart H. Sul",
+      "Yasa Baig",
+      "Morris Yau",
+      "Christopher Re"
+    ],
+    "institution": "Stanford University (Hazy Research)",
+    "date": "2026-12-21",
+    "upstream_repo": "https://github.com/HazyResearch/platos-key",
+    "upstream_commit": "1e22acb7b2e479e8d43e88e0371dfec0f03f598f",
+    "pdf_url": "https://hazyresearch.stanford.edu/static/posts/2026-11-25-platos-key/platos_key.pdf",
+    "pdf_sha256": "2b221c4f5ed39289182657563c720a044e11de382eb2460d269fa73bdd4fb7f8",
+    "pdf_pages": 22,
+    "pdf_bytes": 1031417
+  },
+  "inherited_nogood_range": "NG-REC-01..60",
+  "new_nogoods": [
+    "NG-REC-61",
+    "NG-REC-62",
+    "NG-REC-63",
+    "NG-REC-64"
+  ],
+  "delta_reporting_contract": {
+    "zero_fabricated_numbers": true,
+    "ville_e_value_stage0": 1.0,
+    "alpha_anytime": 0.05
+  },
+  "locked_falsification_gates": [
+    {
+      "gate_id": "U1",
+      "chapter": "Sec. 2-3 (maps.py:296-311, map_baselines_12x12.csv) vs Atlas Bridge 3",
+      "metric": "Norm-matched s_rms orthogonal R vs norm-rescaled Ridge and Relative-Rep across n in {32, 128, 1024} disjoint anchors and H_3 >= 1.5 OOD manifolds",
+      "falsifies_target_if": "Norm-rescaled Ridge or Relative-Rep matches or beats orthogonal s_rms R on >= 50% of directed pairs across both small and large anchor budgets.",
+      "falsifies_atlas_if": "s_rms-matched global orthogonal R matches or beats multi-chart local tangent maps on high-curvature OOD benchmarks (H_3 >= 1.5) at equal anchor budgets."
+    },
+    {
+      "gate_id": "U2",
+      "chapter": "Sec. 4.2 pp. 6-7 + App/Table 5 (composition, GPA) vs Atlas local-tangent-procrustes-hub",
+      "metric": "Itemwise preservation on entity-disjoint 2-to-4-hop chains and model-free identity-reference hub null comparison",
+      "falsifies_target_if": "4-hop disjoint retention stays < 50% of k=1, itemwise preservation falls < 90%, or r=1,536 GPA fails to beat validation-selected pairwise on > 50% of pairs.",
+      "falsifies_atlas_if": "Atlas O(M) hub fails to beat model-free identity-reference hubs on disjoint entities or drops > 10 pp itemwise preservation at k=64/128 INT4."
+    },
+    {
+      "gate_id": "U3",
+      "chapter": "Sec. 4.1 (layer_selection_132_pairs) vs Fisher 1922 sufficiency",
+      "metric": "Zero-validation causal readout-weighted layer selection accuracy vs fixed 30% depth (35.63%) and CKA/Procrustes distance",
+      "falsifies_target_if": "Every geometry-only similarity metric continues to trail fixed 30% depth (35.63%) or select L_B <= 2 on > 5% of directed pairs.",
+      "falsifies_atlas_if": "Fisher/readout-weighted local tangent layer selection fails to beat fixed 30% depth on >= 75% of directed pairs."
+    },
+    {
+      "gate_id": "U4",
+      "chapter": "Sec. 4.3 pp. 7-8 + Table 6 (dark_memories_12x12.csv) vs Ville 1939 e-process",
+      "metric": "Clean different_entity_prompt randomized donor-only fact transfer vs within-model self-patching, shuffled-donor, and norm-matched noise controls",
+      "falsifies_target_if": "Clean unseen_answer_dark transfer remains <= within-model self-patching (<= 11.81%) or fails Ville M_t >= 20 over shuffled-donor/norm-matched noise controls.",
+      "falsifies_atlas_if": "Local tangent patching fails to exceed global Procrustes or shuffled-donor controls on clean donor-exclusive facts."
+    },
+    {
+      "gate_id": "U5",
+      "chapter": "Atlas [00] live cross-family logit steering & hybrid architectures",
+      "metric": "Blind live BF16/INT4 greedy token steering across homogeneous Transformers and Gemma-4-E4B (sliding) <-> Qwen3.5-4B (GatedDeltaNet) on 8,800 Wikidata facts and W10-11M",
+      "falsifies_target_if": "Global single-chart Plato's Key drops > 20 pp retention on sliding-attention <-> GatedDeltaNet hybrid pairs relative to homogeneous Transformers.",
+      "falsifies_atlas_if": "Atlas local-tangent-procrustes-hub fails to close [00] live cross-family logit steering (< 40.34% median raw, > 1.0 pp INT4 drop, or < 85% OOD emotion->abstract under multi-chart atlas)."
+    }
+  ]
+}

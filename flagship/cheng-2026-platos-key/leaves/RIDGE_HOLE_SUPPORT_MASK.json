@@ -1,0 +1,152 @@
+{
+  "schema": "atlas_ridge_hole_support_mask/v1",
+  "response_id": "PK-001",
+  "target_work": "Cheng, Liu, Sul, Baig, Yau & Re (Stanford Hazy Research, Dec 21 2026) \u2014 Plato's Key: The Shared Geometry of Language Models",
+  "upstream_commit": "1e22acb7b2e479e8d43e88e0371dfec0f03f598f",
+  "certifies_zero_unknowns": false,
+  "what_we_cannot_say": "Mask routes verified mathematical, CSV, and live-silicon findings across five receiving pillars without certifying unexecuted Stage-0 joint gates U1-U5.",
+  "tangents": {
+    "T1_SRMS_RADIAL_VS_MSE": {
+      "label": "s_rms Radial-Shell Conservation vs Schonemann-Carroll s_tr MSE (131/132)",
+      "home_essay": "essays/ESSAY_I_RADIAL_SHELL_VS_MSE.md",
+      "summary": "maps.py uses s_rms (40.00% vs ls_procrustes 37.59%, 131/132) paying 1.25x exact MSE to avoid 40% radial shrinkage; rescaled RelRep/MLP/Ridge beat PK on 84-90/132 pairs (NG-REC-61)."
+    },
+    "T2_HOTELLING_CCA_ANISOTROPY": {
+      "label": "Hotelling CCA Anisotropy (40.10% Procrustes SSE) & Width Asymmetry",
+      "home_essay": "essays/ESSAY_II_ASYMMETRY_WIDTH_AND_RANK.md",
+      "summary": "Exact Y=X diag(10,1) gives CCA rho=(1,1) vs 40.10% orthogonal SSE; 132-pair asymmetry reaches 15.73 pp raw / 22.87 pp retention, with qwen2.5-1.5b in 4/5 worst pairs (NG-REC-62)."
+    },
+    "T3_CARTAN_HOLONOMY_AND_CHAINS": {
+      "label": "Cartan S^2 Octant Holonomy (sqrt(2)) & -78.70% Disjoint 4-Hop Decay",
+      "home_essay": "essays/ESSAY_III_SIMILARITY_HOLONOMY_AND_DARK_MEMORIES.md",
+      "summary": "Disjoint triples drop 97.85% -> 73.33% and 4-hop disjoint paths collapse 34.88% -> 7.43% (-78.70%); r=1,536 GPA beats validation-selected pairwise on only 33/132 pairs (NG-REC-63)."
+    },
+    "T4_FISHER_SUFFICIENCY_CKA": {
+      "label": "Fisher Sufficiency Inversion (CKA=0.999999995 at I=0) & Layer Collapse",
+      "home_essay": "essays/ESSAY_III_SIMILARITY_HOLONOMY_AND_DARK_MEMORIES.md",
+      "summary": "Procrustes dist collapses 4.44x (9.08% vs 40.34% validation), CKA 26.61%, mKNN 26.92% (19-44 pairs <=L2); exact witness yields CKA=0.999999995 at zero signal (NG-REC-63)."
+    },
+    "T5_DARK_MEMORY_CONTROL_GAP": {
+      "label": "Dark-Memory Failing-Prompt Control Inflation & Clean -2.69 pp Gap",
+      "home_essay": "essays/ESSAY_III_SIMILARITY_HOLONOMY_AND_DARK_MEMORIES.md",
+      "summary": "Headline 24.49% uses failing_prompt (9.16% control, +15.33 vs +12.78 pp other); on clean different_entity_prompt, unseen_answer_dark (9.12%) trails within-model 11.81% by -2.69 pp (NG-REC-64)."
+    },
+    "T6_SILICON_MAZE_AND_ATLAS_00": {
+      "label": "Global-vs-Local Chart Knee (W10-11M) & Atlas [00] Live Steering Gap",
+      "home_essay": "essays/ESSAY_II_ASYMMETRY_WIDTH_AND_RANK.md",
+      "summary": "r=64 PCA stalls at 16.06% and W10-11M global (97.92%) beats k=20 local (96.67%) on flat text (flipping 40% vs 100% at H_3=2.6131); Atlas live steering remains [00] (U2, U5)."
+    },
+    "T7_M97_ANCESTOR_AND_GUTENBERG": {
+      "label": "M97 Symmetric Anti-Chronocentrism, G05 Attribution & Gutenberg Card",
+      "home_essay": "essays/ESSAY_IV_MUTUAL_CRITIQUE_AND_JOINT_TESTS.md",
+      "summary": "Warmly attributes Plato's Key to Hazy Research, audits 8 pre-2009 ancestors (0 hits for 6/8 in flagship PDF), and translates U1-U5 into a 5-point practitioner decision card."
+    }
+  },
+  "pillars": {
+    "P1_RADIAL_NORM_AND_PROCRUSTES": {
+      "leaf_path": "leaves/LEAF_P1_RADIAL_NORM_AND_PROCRUSTES.md",
+      "mask": {
+        "T1_SRMS_RADIAL_VS_MSE": 1,
+        "T2_HOTELLING_CCA_ANISOTROPY": 1,
+        "T3_CARTAN_HOLONOMY_AND_CHAINS": 0,
+        "T4_FISHER_SUFFICIENCY_CKA": 0,
+        "T5_DARK_MEMORY_CONTROL_GAP": 0,
+        "T6_SILICON_MAZE_AND_ATLAS_00": 0,
+        "T7_M97_ANCESTOR_AND_GUTENBERG": 0
+      },
+      "forbidden_in_active_ridges": [
+        "Cartan",
+        "holonomy",
+        "CKA",
+        "dark_memories",
+        "W10-11M",
+        "Gutenberg",
+        "Ville"
+      ]
+    },
+    "P2_CURVATURE_HOLONOMY_AND_CHAINS": {
+      "leaf_path": "leaves/LEAF_P2_CURVATURE_HOLONOMY_AND_CHAINS.md",
+      "mask": {
+        "T1_SRMS_RADIAL_VS_MSE": 0,
+        "T2_HOTELLING_CCA_ANISOTROPY": 1,
+        "T3_CARTAN_HOLONOMY_AND_CHAINS": 1,
+        "T4_FISHER_SUFFICIENCY_CKA": 0,
+        "T5_DARK_MEMORY_CONTROL_GAP": 0,
+        "T6_SILICON_MAZE_AND_ATLAS_00": 0,
+        "T7_M97_ANCESTOR_AND_GUTENBERG": 0
+      },
+      "forbidden_in_active_ridges": [
+        "ls_procrustes",
+        "CKA",
+        "unseen_answer_dark",
+        "W10-11M",
+        "Gutenberg",
+        "Ville",
+        "relation_mean"
+      ]
+    },
+    "P3_SUFFICIENCY_AND_DARK_CONTROLS": {
+      "leaf_path": "leaves/LEAF_P3_SUFFICIENCY_AND_DARK_CONTROLS.md",
+      "mask": {
+        "T1_SRMS_RADIAL_VS_MSE": 0,
+        "T2_HOTELLING_CCA_ANISOTROPY": 0,
+        "T3_CARTAN_HOLONOMY_AND_CHAINS": 0,
+        "T4_FISHER_SUFFICIENCY_CKA": 1,
+        "T5_DARK_MEMORY_CONTROL_GAP": 1,
+        "T6_SILICON_MAZE_AND_ATLAS_00": 0,
+        "T7_M97_ANCESTOR_AND_GUTENBERG": 0
+      },
+      "forbidden_in_active_ridges": [
+        "ls_procrustes",
+        "Hotelling",
+        "holonomy",
+        "W10-11M",
+        "Gutenberg",
+        "octant",
+        "15.73"
+      ]
+    },
+    "P4_SILICON_MAZE_AND_KAGGLE_PVF": {
+      "leaf_path": "leaves/LEAF_P4_SILICON_MAZE_AND_KAGGLE_PVF.md",
+      "mask": {
+        "T1_SRMS_RADIAL_VS_MSE": 1,
+        "T2_HOTELLING_CCA_ANISOTROPY": 0,
+        "T3_CARTAN_HOLONOMY_AND_CHAINS": 0,
+        "T4_FISHER_SUFFICIENCY_CKA": 0,
+        "T5_DARK_MEMORY_CONTROL_GAP": 0,
+        "T6_SILICON_MAZE_AND_ATLAS_00": 1,
+        "T7_M97_ANCESTOR_AND_GUTENBERG": 0
+      },
+      "forbidden_in_active_ridges": [
+        "Hotelling",
+        "CKA",
+        "unseen_answer_dark",
+        "Gutenberg",
+        "octant",
+        "relation_mean",
+        "15.73"
+      ]
+    },
+    "P5_M97_GOVERNANCE_AND_GUTENBERG": {
+      "leaf_path": "leaves/LEAF_P5_M97_GOVERNANCE_AND_GUTENBERG.md",
+      "mask": {
+        "T1_SRMS_RADIAL_VS_MSE": 0,
+        "T2_HOTELLING_CCA_ANISOTROPY": 0,
+        "T3_CARTAN_HOLONOMY_AND_CHAINS": 0,
+        "T4_FISHER_SUFFICIENCY_CKA": 0,
+        "T5_DARK_MEMORY_CONTROL_GAP": 1,
+        "T6_SILICON_MAZE_AND_ATLAS_00": 0,
+        "T7_M97_ANCESTOR_AND_GUTENBERG": 1
+      },
+      "forbidden_in_active_ridges": [
+        "ls_procrustes",
+        "Hotelling",
+        "octant",
+        "CKA",
+        "W10-11M",
+        "15.73",
+        "qwen2.5-1.5b"
+      ]
+    }
+  }
+}

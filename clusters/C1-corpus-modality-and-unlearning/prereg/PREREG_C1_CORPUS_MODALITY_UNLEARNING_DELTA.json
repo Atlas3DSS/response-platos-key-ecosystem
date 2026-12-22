@@ -1,0 +1,123 @@
+{
+  "schema": "atlas_nonflat_replication_prereg/v1",
+  "response_id": "PK-002",
+  "status": "STAGE_0_PRE_REGISTERED_NOT_YET_EXECUTED",
+  "certifies_zero_unknowns": false,
+  "what_we_cannot_say": "All five joint Stage-0 gates (U1-U5) remain unexecuted beyond the sealed W10-11D V100 falsification (att-f5c0a4fd); M_0 = 1.0.",
+  "target_work": {
+    "title": "Cluster C1: Cross-Corpus, Cross-Modal & Unlearning Audits (6 arXiv PDFs + Reid Symposion)",
+    "lead_arxiv": "arXiv:2612.02712",
+    "cluster_arxiv_ids": [
+      "2612.12233",
+      "2612.15723",
+      "2612.18595",
+      "2612.22508",
+      "2612.01594",
+      "2612.02712"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.02712",
+    "pdf_sha256": "e3771b45a35d723c803741fa1a66ac61cf1a1fee24aa46b51de732a62bd51f37",
+    "pdf_pages": 59,
+    "pdf_bytes": 9616100,
+    "cluster_pdfs": [
+      {
+        "slug": "arxiv_2612.12233",
+        "pages": 17,
+        "bytes": 319370,
+        "sha256": "a0550a3941966e8a5403180c9e11a022b453eff3a2702825948f341d37efe3cf",
+        "url": "https://arxiv.org/pdf/2612.12233"
+      },
+      {
+        "slug": "arxiv_2612.15723",
+        "pages": 23,
+        "bytes": 863412,
+        "sha256": "c145cf16e791d4fb3ff272aee716dcc8162f7ee1fa2edc7ae82cdf92b2deca36",
+        "url": "https://arxiv.org/pdf/2612.15723"
+      },
+      {
+        "slug": "arxiv_2612.18595",
+        "pages": 5,
+        "bytes": 928378,
+        "sha256": "3a64c70b325adc6023753f1f6093af07ab5fbc482eec5b89223e22b1a3b6e50f",
+        "url": "https://arxiv.org/pdf/2612.18595"
+      },
+      {
+        "slug": "arxiv_2612.22508",
+        "pages": 5,
+        "bytes": 659330,
+        "sha256": "ee4804ce02fe0bf8fdb8f8ec0e78282efc62d734a91d882d638e6a58b9ac15b6",
+        "url": "https://arxiv.org/pdf/2612.22508"
+      },
+      {
+        "slug": "arxiv_2612.01594",
+        "pages": 24,
+        "bytes": 2580920,
+        "sha256": "692ed88b57b5fbea0eea9d6c9e2d31908f855f0c32877822b740a8e23523cf2c",
+        "url": "https://arxiv.org/pdf/2612.01594"
+      },
+      {
+        "slug": "arxiv_2612.02712",
+        "pages": 59,
+        "bytes": 9616100,
+        "sha256": "e3771b45a35d723c803741fa1a66ac61cf1a1fee24aa46b51de732a62bd51f37",
+        "url": "https://arxiv.org/pdf/2612.02712"
+      },
+      {
+        "slug": "writeup_reid_symposion_pdf",
+        "pages": 17,
+        "bytes": 623544,
+        "sha256": "c553d7f1eee8b463f986b3f442a823d65a07f79385df5b96fabfaab0851a8e41",
+        "url": "https://raw.githubusercontent.com/conorreid/symposion/main/paper/main.pdf"
+      }
+    ]
+  },
+  "inherited_nogood_range": "NG-REC-01..64",
+  "new_nogoods": [
+    "NG-REC-65",
+    "NG-REC-66",
+    "NG-REC-67",
+    "NG-REC-68"
+  ],
+  "delta_reporting_contract": {
+    "zero_fabricated_numbers": true,
+    "ville_e_value_stage0": 1.0,
+    "alpha_anytime": 0.05
+  },
+  "locked_falsification_gates": [
+    {
+      "gate_id": "U1",
+      "chapter": "2612.12233 & Reid Symposion vs Atlas shared-corpus benchmarks",
+      "metric": "Unscreened EN<->KO cross-script transfer and multi-architecture pre-RLHF transfer vs shuffled-anchor nulls",
+      "falsifies_target_if": "Unscreened EN<->KO transfer collapses to chance (<= 5%) or cross-architecture pre-RLHF swaps lose > 20 pp vs same-architecture Qwen3.",
+      "falsifies_atlas_if": "Atlas local-tangent O(k) hub fails to beat global Procrustes and shuffled-anchor nulls on unscreened 1.84%-overlap cross-script entities."
+    },
+    {
+      "gate_id": "U2",
+      "chapter": "2612.18595 & 2612.15723 vs W10-11D",
+      "metric": "Conflicting-fact donor-vs-recipient ownership and never-exposed retain90 bleed under anytime Ville M_t >= 20",
+      "falsifies_target_if": "retain90 bleed exceeds 2 pp over chance (M_t >= 20) or cross-family synthetic LoRA transfer fails to beat shuffled-donor null.",
+      "falsifies_atlas_if": "Atlas local-tangent unlearning/imprinting triggers > 2 pp retain90 donor bleed or fails live conflicting-fact recipient ownership."
+    },
+    {
+      "gate_id": "U3",
+      "chapter": "2612.22508 & 2612.02712 vs Atlas SA3/[00]",
+      "metric": "Live blind logit steering into reasoning-tuned Qwen3-8B, recurrent Nemotron SSM, and Gemma-4-E4B <-> Qwen3.5-4B with zero test-set sweeps",
+      "falsifies_target_if": "Single-chart global Procrustes or SO(d) splits stay < 25% on Qwen3-8B or drop > 15 pp on recurrent SSMs vs dense Transformers.",
+      "falsifies_atlas_if": "Atlas multi-chart local tangent steering fails >= 25% live steering into Qwen3-8B or < 85% on hybrid Gemma-4 <-> Qwen3.5."
+    },
+    {
+      "gate_id": "U4",
+      "chapter": "2612.01594, 2612.02712 & Golge 2026 vs Hotelling 1936",
+      "metric": "Matched-budget orthogonal Procrustes vs norm-rescaled Ridge vs Bures-Wasserstein vs local tangent across audio codecs, N>=200 vision, and cross-subject fMRI",
+      "falsifies_target_if": "Visual-shift gain remains p >= 0.05 at N >= 200 or orthogonal Procrustes trails rescaled Ridge on >= 75% of audio/vision pairs.",
+      "falsifies_atlas_if": "Local O(k) orthogonal charts trail global rescaled Ridge or Bures-Wasserstein on >= 50% of cross-modal pairs."
+    },
+    {
+      "gate_id": "U5",
+      "chapter": "2612.01594 vs Atlas Studies 1253 & 1339",
+      "metric": "End-to-end lifecycle Joules, latency, and WER/MOS under INT4/3-bpw quantization including bridge pretraining and calibration",
+      "falsifies_target_if": "Feedforward/fMRI bridge pretraining fails energy break-even over <= 1,000 inferences or degrades WER/MOS > 5% under INT4.",
+      "falsifies_atlas_if": "Local-tangent routing and calibration overhead consumes >= 50% of gross inference savings."
+    }
+  ]
+}

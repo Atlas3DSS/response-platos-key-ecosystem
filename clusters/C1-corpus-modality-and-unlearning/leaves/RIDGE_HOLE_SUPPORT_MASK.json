@@ -1,0 +1,151 @@
+{
+  "schema": "atlas_ridge_hole_support_mask/v1",
+  "response_id": "PK-002",
+  "target_work": "Cluster C1: Cross-Corpus, Cross-Modal & Unlearning Audits (arXiv 2612.12233, 2612.15723, 2612.18595, 2612.22508, 2612.01594, 2612.02712 + Reid Symposion + Golge Audio)",
+  "certifies_zero_unknowns": false,
+  "what_we_cannot_say": "Mask routes verified 7-PDF forensics and W10-11D telemetry across five pillars without certifying unexecuted Stage-0 gates U1-U5.",
+  "tangents": {
+    "T1_CROSS_CORPUS_SCREENING": {
+      "label": "EN<->KO -16/-17.8 pp Deficit, 5.7-6.6% Screen & Reid Qwen3",
+      "home_essay": "essays/ESSAY_I_CROSS_CORPUS_AND_PRE_RLHF.md",
+      "summary": "2612.12233 keeps 5.7-6.6% jointly recalled facts, loses -16/-17.8 pp vs EN<->EN, and flips Kanana-Apertus; Reid shares Qwen3 across 3 historical corpora (NG-REC-65)."
+    },
+    "T2_LORA_SHUFFLED_NULL_W1011D": {
+      "label": "Schindler LoRA 2-World Pooling & W10-11D Shuffled-Null Break",
+      "home_essay": "essays/ESSAY_II_UNLEARNING_LORA_AND_REASONING.md",
+      "summary": "2612.15723 pools 2 worlds (rank-256 fails); live W10-11D shows taught NLL 6.2523 is +0.0403 worse than shuffled null 6.2120 despite -0.3726 vs pre-teach (NG-REC-66)."
+    },
+    "T3_UNLEARNING_DONOR_BLEED": {
+      "label": "PK-Audit Mid-Layer Invariance vs 14% retain90 Donor Bleed",
+      "home_essay": "essays/ESSAY_II_UNLEARNING_LORA_AND_REASONING.md",
+      "summary": "W10-11D records cos=1.0000 (donor NLL still 0.0, no demonstrated forgetting), yet 2612.18595 never-exposed retain90 jumps 0%->14% (7/50, Ville M_50=2,681.59>20 vs 2%; NG-REC-67)."
+    },
+    "T4_REASONING_QWEN3_AND_SIGNTEST": {
+      "label": "Borrowing Eyes Qwen3-8B 1.7% Cliff & Sign-Test p>=0.50",
+      "home_essay": "essays/ESSAY_II_UNLEARNING_LORA_AND_REASONING.md",
+      "summary": "2612.22508 marginal visual shift 23->25/59 gives exact paired sign-test p>=0.50, Llama sweeps test set, and reasoning-tuned Qwen3-8B collapses to 1.7% even on text (NG-REC-66)."
+    },
+    "T5_AUDIO_RIDGE_AND_SSM_MARGINS": {
+      "label": "Golge Audio Ridge > Procrustes, 2612.01594 & Nemotron SSMs",
+      "home_essay": "essays/ESSAY_III_CROSS_MODAL_AND_SSM_MARGINS.md",
+      "summary": "Golge proves Ridge beats Procrustes on EnCodec/DAC/Mimi (Hotelling anisotropy); 2612.01594 uses learned speech bridge (17.7x CPU); 2612.02712 weakens on SSMs/needs per-subject fMRI (NG-REC-68)."
+    },
+    "T6_ATLAS_SCOPE_AND_00_GAP": {
+      "label": "Atlas Text-Only Scope, SA3 Hybrid Drop & [00] Steering Gap",
+      "home_essay": "essays/ESSAY_IV_MUTUAL_CRITIQUE_AND_JOINT_TESTS.md",
+      "summary": "C1 live generation, 1.84%-overlap quarantine, and 284B/4-modality bridges rebuke Atlas's unverified [00] steering, 0/12 lm_head, and 7/12 SA3 hybrid drop."
+    },
+    "T7_M97_HOMONYMS_AND_GUTENBERG": {
+      "label": "7-PDF Ancestor Omission, Homonym Traps & Gutenberg Card",
+      "home_essay": "essays/ESSAY_IV_MUTUAL_CRITIQUE_AND_JOINT_TESTS.md",
+      "summary": "0/7 C1 PDFs cite Gower(1975)/Hotelling/Cartan/Fisher/Ville (flagging Robert M. Gower & Ville Komulainen homonyms); L4 card locks twin/shuffled/SSM safeguards."
+    }
+  },
+  "pillars": {
+    "P1_CROSS_CORPUS_AND_SELECTION": {
+      "leaf_path": "leaves/LEAF_P1_CROSS_CORPUS_AND_SELECTION.md",
+      "mask": {
+        "T1_CROSS_CORPUS_SCREENING": 1,
+        "T2_LORA_SHUFFLED_NULL_W1011D": 0,
+        "T3_UNLEARNING_DONOR_BLEED": 0,
+        "T4_REASONING_QWEN3_AND_SIGNTEST": 0,
+        "T5_AUDIO_RIDGE_AND_SSM_MARGINS": 0,
+        "T6_ATLAS_SCOPE_AND_00_GAP": 1,
+        "T7_M97_HOMONYMS_AND_GUTENBERG": 0
+      },
+      "forbidden_in_active_ridges": [
+        "retain90",
+        "W10-11D",
+        "EnCodec",
+        "Nemotron",
+        "Komulainen",
+        "Gutenberg",
+        "sign-test"
+      ]
+    },
+    "P2_UNLEARNING_AND_CAUSAL_BLEED": {
+      "leaf_path": "leaves/LEAF_P2_UNLEARNING_AND_CAUSAL_BLEED.md",
+      "mask": {
+        "T1_CROSS_CORPUS_SCREENING": 0,
+        "T2_LORA_SHUFFLED_NULL_W1011D": 1,
+        "T3_UNLEARNING_DONOR_BLEED": 1,
+        "T4_REASONING_QWEN3_AND_SIGNTEST": 0,
+        "T5_AUDIO_RIDGE_AND_SSM_MARGINS": 0,
+        "T6_ATLAS_SCOPE_AND_00_GAP": 0,
+        "T7_M97_HOMONYMS_AND_GUTENBERG": 0
+      },
+      "forbidden_in_active_ridges": [
+        "Hangul",
+        "Symposion",
+        "EnCodec",
+        "Nemotron",
+        "Komulainen",
+        "Gutenberg",
+        "sign-test"
+      ]
+    },
+    "P3_REASONING_LORA_AND_MODALITY": {
+      "leaf_path": "leaves/LEAF_P3_REASONING_LORA_AND_MODALITY.md",
+      "mask": {
+        "T1_CROSS_CORPUS_SCREENING": 0,
+        "T2_LORA_SHUFFLED_NULL_W1011D": 0,
+        "T3_UNLEARNING_DONOR_BLEED": 0,
+        "T4_REASONING_QWEN3_AND_SIGNTEST": 1,
+        "T5_AUDIO_RIDGE_AND_SSM_MARGINS": 1,
+        "T6_ATLAS_SCOPE_AND_00_GAP": 0,
+        "T7_M97_HOMONYMS_AND_GUTENBERG": 0
+      },
+      "forbidden_in_active_ridges": [
+        "Hangul",
+        "Symposion",
+        "retain90",
+        "W10-11D",
+        "Komulainen",
+        "Gutenberg",
+        "Kanana"
+      ]
+    },
+    "P4_SILICON_W1011D_AND_KAGGLE_PVF": {
+      "leaf_path": "leaves/LEAF_P4_SILICON_W1011D_AND_KAGGLE_PVF.md",
+      "mask": {
+        "T1_CROSS_CORPUS_SCREENING": 0,
+        "T2_LORA_SHUFFLED_NULL_W1011D": 1,
+        "T3_UNLEARNING_DONOR_BLEED": 0,
+        "T4_REASONING_QWEN3_AND_SIGNTEST": 1,
+        "T5_AUDIO_RIDGE_AND_SSM_MARGINS": 0,
+        "T6_ATLAS_SCOPE_AND_00_GAP": 0,
+        "T7_M97_HOMONYMS_AND_GUTENBERG": 0
+      },
+      "forbidden_in_active_ridges": [
+        "Hangul",
+        "Symposion",
+        "EnCodec",
+        "Nemotron",
+        "Komulainen",
+        "Gutenberg",
+        "fMRI"
+      ]
+    },
+    "P5_M97_GOVERNANCE_AND_GUTENBERG": {
+      "leaf_path": "leaves/LEAF_P5_M97_GOVERNANCE_AND_GUTENBERG.md",
+      "mask": {
+        "T1_CROSS_CORPUS_SCREENING": 0,
+        "T2_LORA_SHUFFLED_NULL_W1011D": 0,
+        "T3_UNLEARNING_DONOR_BLEED": 1,
+        "T4_REASONING_QWEN3_AND_SIGNTEST": 0,
+        "T5_AUDIO_RIDGE_AND_SSM_MARGINS": 0,
+        "T6_ATLAS_SCOPE_AND_00_GAP": 0,
+        "T7_M97_HOMONYMS_AND_GUTENBERG": 1
+      },
+      "forbidden_in_active_ridges": [
+        "Hangul",
+        "Symposion",
+        "EnCodec",
+        "Nemotron",
+        "W10-11D",
+        "sign-test",
+        "fMRI"
+      ]
+    }
+  }
+}

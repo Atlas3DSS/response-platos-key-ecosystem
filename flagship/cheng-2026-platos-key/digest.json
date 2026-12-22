@@ -1,0 +1,67 @@
+{
+  "schema": "atlas_phd_crosstalk_digest/v1",
+  "response_id": "PK-001",
+  "slug": "cheng-2026-platos-key",
+  "target": "Cheng, Liu, Sul, Baig, Yau & Re (Stanford Hazy Research, Dec 21 2026) \u2014 Plato's Key: The Shared Geometry of Language Models",
+  "certifies_zero_unknowns": false,
+  "what_we_cannot_say": "All five joint Stage-0 tests (U1-U5) remain pre-registered and unexecuted; audit findings reflect verified upstream CSVs/PDF and sealed public Atlas repos only.",
+  "attention_policy": {
+    "l0_max_words": 280,
+    "essay_max_words": 1500,
+    "essay_attn_strip_words": [
+      70,
+      140
+    ],
+    "leaf_max_words": 500
+  },
+  "preregistration": "prereg/PREREG_CHENG2026_PLATOS_KEY_DELTA.json",
+  "ridge_hole_support_mask": "leaves/RIDGE_HOLE_SUPPORT_MASK.json",
+  "layers": [
+    {
+      "level": "L0",
+      "path": "layers/L0_elevator.md"
+    },
+    {
+      "level": "L1",
+      "path": "layers/L1_platos_key_slide_box.md"
+    },
+    {
+      "level": "L2",
+      "path": "layers/L2_literature_crosswalk.md"
+    },
+    {
+      "level": "L3",
+      "path": "layers/L3_adversarial_conflict_board.md"
+    },
+    {
+      "level": "L4",
+      "path": "layers/L4_kaggle_pvf_gutenberg_bridge.md"
+    },
+    {
+      "level": "L5",
+      "path": "layers/L5_primary_proofs.md"
+    }
+  ],
+  "essays": [
+    {
+      "id": "ESSAY_I",
+      "mirrors": "Cheng et al. (2026) Sec. 1-3 & maps.py:296-311",
+      "path": "essays/ESSAY_I_RADIAL_SHELL_VS_MSE.md"
+    },
+    {
+      "id": "ESSAY_II",
+      "mirrors": "Cheng et al. (2026) Sec. 3-4.2 & transfer/GPA CSVs",
+      "path": "essays/ESSAY_II_ASYMMETRY_WIDTH_AND_RANK.md"
+    },
+    {
+      "id": "ESSAY_III",
+      "mirrors": "Cheng et al. (2026) Sec. 4.1-4.3 & dark_memories",
+      "path": "essays/ESSAY_III_SIMILARITY_HOLONOMY_AND_DARK_MEMORIES.md"
+    },
+    {
+      "id": "ESSAY_IV",
+      "mirrors": "Mutual Critique & Stage-0 Prereg U1-U5",
+      "path": "essays/ESSAY_IV_MUTUAL_CRITIQUE_AND_JOINT_TESTS.md"
+    }
+  ]
+}

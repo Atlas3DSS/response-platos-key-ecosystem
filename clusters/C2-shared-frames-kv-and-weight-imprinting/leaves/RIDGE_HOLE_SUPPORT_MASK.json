@@ -1,0 +1,151 @@
+{
+  "schema": "atlas_ridge_hole_support_mask/v1",
+  "response_id": "PK-003",
+  "target_work": "Cluster C2: Unified Coordinate Frames, KV Swarms & Weight Imprinting (arXiv 2612.09098, 2612.08683 + Vernij + Ide + 5 Community Repos)",
+  "certifies_zero_unknowns": false,
+  "what_we_cannot_say": "Mask routes verified 4-PDF forensics and W10-11E/F/G telemetry across five pillars without certifying unexecuted Stage-0 gates U1-U5.",
+  "tangents": {
+    "T1_GAUGE_SUPERPOSITION_AND_IDENTITY_HUB": {
+      "label": "TransLatent 0.06 Median Neuron Cos, Wang 94.8% Identity Hub & Ulukaya OOD",
+      "home_essay": "essays/ESSAY_I_TRANSLATENT_GAUGE_AND_IDENTITY_HUBS.md",
+      "summary": "2612.09098 shares 478/507 SAE features on 6 core models (15 pairs) at 0.06 median neuron cosine (Gower gauge); Wang identity reference retains 94.8% shared (~7% disjoint); Ulukaya drops 89%->48% OOD (NG-REC-69)."
+    },
+    "T2_KV_16WORD_NULL_AND_ROPE_W1011E": {
+      "label": "Universal Neuralese 16-Word Null & W10-11E RoPE+GQA Global Break",
+      "home_essay": "essays/ESSAY_II_UNIVERSAL_NEURALESE_KV_AND_ROPE.md",
+      "summary": "2612.08683 KV adds 0 significant lift over 16 copied words on 4 reasoning tasks (d=2048 lock); W10-11E breaks global Procrustes (rel_l2=1.2315) while local k=20 rescues rel_l2 (0.8540, shifted top1 0.1667->0.0833 K, 0.0833->0 V; NG-REC-70)."
+    },
+    "T3_SINKS_WOODBURY_AND_IDE_ROTATION": {
+      "label": "Vernij Position-0 Sinks/Woodbury & Ide Cross-Family Rotation Failure",
+      "home_essay": "essays/ESSAY_III_WEIGHT_IMPRINTING_AND_ATLAS_COLLISION.md",
+      "summary": "Vernij exposes BOS-less position-0 rank-1 sinks (Table 1 m=100 permanent 39% overall/49.2% dark/20% absent/10% shuffled/95% preserv; Fig 4 online sweep 49.2%->86.0%); Ide zero-grad rotation hurts 2B coding & fails cross-family (NG-REC-71)."
+    },
+    "T4_ATLAS_BASES_WALL2_WALL5": {
+      "label": "Atlas Basis-Excluded 2.125 KB, Wall 2 Tear & Wall 5 Qwen/Llama Blow-Up",
+      "home_essay": "essays/ESSAY_III_WEIGHT_IMPRINTING_AND_ATLAS_COLLISION.md",
+      "summary": "Atlas LTPH excludes bases from 2.125 KB and leaves live steering [00]; Wall 2 rank-4 tear 0.6250 (N_k=128)->0.2812 (N_k=512); Wall 5 raw first >0 Qwen K=2 +0.07489 / Llama K=3 +0.07265, K=12 +12.62598 Qwen / +3.62951 Llama (NG-REC-72)."
+    },
+    "T5_W1011F_GPA_OOD_AND_HOLONOMY": {
+      "label": "W10-11F 4-Model GPA OOD Drop (0.7563 -> 0.5726) & H_3=0.070..0.086",
+      "home_essay": "essays/ESSAY_I_TRANSLATENT_GAUGE_AND_IDENTITY_HUBS.md",
+      "summary": "Sealed W10-11F confirms 2-hop factual GPA matches direct (0.7563, H_3=0.0700..0.0855) yet collapses to 0.5726 on OOD abstract (6.25% chance top-1 on 3/4 cycles; NG-REC-69)."
+    },
+    "T6_W1011G_PTQ_KNEES_AND_KAGGLE_PVF": {
+      "label": "W10-11G 3.000 bpw 7.59x Llama-3-3B KL Cliff & Kaggle T13/T14",
+      "home_essay": "essays/ESSAY_III_WEIGHT_IMPRINTING_AND_ATLAS_COLLISION.md",
+      "summary": "W10-11G shows Llama-3-3B PTQ KL=1.6602 (7.59x Qwen3.5-4B 0.2187) & 8.37x early-vs-mid FFN-skip disparity; L4 specimens verify Gower/Wang identities & Ville M_8=25.63."
+    },
+    "T7_M97_ANCESTORS_AND_GUTENBERG": {
+      "label": "4-PDF Ancestor Audit (Schonemann 2612.08683, Gower 2612.09098) & Gutenberg",
+      "home_essay": "essays/ESSAY_IV_MUTUAL_CRITIQUE_AND_JOINT_TESTS.md",
+      "summary": "2612.08683 cites Schonemann 1966 (spacing diaeresis) and 2612.09098 cites Gower 1975 across 124 pp (0/4 cite Hotelling/Cartan/Fisher/Ville); L4 card locks identity-hub, 16-word, sink, coding & full-byte audits."
+    }
+  },
+  "pillars": {
+    "P1_GAUGE_SUPERPOSITION_AND_HUBS": {
+      "leaf_path": "leaves/LEAF_P1_GAUGE_SUPERPOSITION_AND_HUBS.md",
+      "mask": {
+        "T1_GAUGE_SUPERPOSITION_AND_IDENTITY_HUB": 1,
+        "T2_KV_16WORD_NULL_AND_ROPE_W1011E": 0,
+        "T3_SINKS_WOODBURY_AND_IDE_ROTATION": 0,
+        "T4_ATLAS_BASES_WALL2_WALL5": 0,
+        "T5_W1011F_GPA_OOD_AND_HOLONOMY": 1,
+        "T6_W1011G_PTQ_KNEES_AND_KAGGLE_PVF": 0,
+        "T7_M97_ANCESTORS_AND_GUTENBERG": 0
+      },
+      "forbidden_in_active_ridges": [
+        "HotpotQA",
+        "W10-11E",
+        "Woodbury",
+        "MATH-500",
+        "WHT64",
+        "Gutenberg",
+        "Wall 5"
+      ]
+    },
+    "P2_KV_ROPE_GQA_AND_WORDS_NULL": {
+      "leaf_path": "leaves/LEAF_P2_KV_ROPE_GQA_AND_WORDS_NULL.md",
+      "mask": {
+        "T1_GAUGE_SUPERPOSITION_AND_IDENTITY_HUB": 0,
+        "T2_KV_16WORD_NULL_AND_ROPE_W1011E": 1,
+        "T3_SINKS_WOODBURY_AND_IDE_ROTATION": 0,
+        "T4_ATLAS_BASES_WALL2_WALL5": 1,
+        "T5_W1011F_GPA_OOD_AND_HOLONOMY": 0,
+        "T6_W1011G_PTQ_KNEES_AND_KAGGLE_PVF": 0,
+        "T7_M97_ANCESTORS_AND_GUTENBERG": 0
+      },
+      "forbidden_in_active_ridges": [
+        "478/507",
+        "Ulukaya",
+        "Woodbury",
+        "MATH-500",
+        "WHT64",
+        "Gutenberg",
+        "W10-11F"
+      ]
+    },
+    "P3_IMPRINTING_AND_SINKS": {
+      "leaf_path": "leaves/LEAF_P3_IMPRINTING_AND_SINKS.md",
+      "mask": {
+        "T1_GAUGE_SUPERPOSITION_AND_IDENTITY_HUB": 0,
+        "T2_KV_16WORD_NULL_AND_ROPE_W1011E": 0,
+        "T3_SINKS_WOODBURY_AND_IDE_ROTATION": 1,
+        "T4_ATLAS_BASES_WALL2_WALL5": 1,
+        "T5_W1011F_GPA_OOD_AND_HOLONOMY": 0,
+        "T6_W1011G_PTQ_KNEES_AND_KAGGLE_PVF": 0,
+        "T7_M97_ANCESTORS_AND_GUTENBERG": 0
+      },
+      "forbidden_in_active_ridges": [
+        "478/507",
+        "Ulukaya",
+        "HotpotQA",
+        "W10-11E",
+        "WHT64",
+        "Gutenberg",
+        "W10-11F"
+      ]
+    },
+    "P4_SILICON_W1011EFG_AND_KAGGLE_PVF": {
+      "leaf_path": "leaves/LEAF_P4_SILICON_W1011EFG_AND_KAGGLE_PVF.md",
+      "mask": {
+        "T1_GAUGE_SUPERPOSITION_AND_IDENTITY_HUB": 0,
+        "T2_KV_16WORD_NULL_AND_ROPE_W1011E": 1,
+        "T3_SINKS_WOODBURY_AND_IDE_ROTATION": 0,
+        "T4_ATLAS_BASES_WALL2_WALL5": 0,
+        "T5_W1011F_GPA_OOD_AND_HOLONOMY": 0,
+        "T6_W1011G_PTQ_KNEES_AND_KAGGLE_PVF": 1,
+        "T7_M97_ANCESTORS_AND_GUTENBERG": 0
+      },
+      "forbidden_in_active_ridges": [
+        "478/507",
+        "Ulukaya",
+        "Woodbury",
+        "MATH-500",
+        "Gutenberg",
+        "W10-11F",
+        "Wall 5"
+      ]
+    },
+    "P5_M97_GOVERNANCE_AND_GUTENBERG": {
+      "leaf_path": "leaves/LEAF_P5_M97_GOVERNANCE_AND_GUTENBERG.md",
+      "mask": {
+        "T1_GAUGE_SUPERPOSITION_AND_IDENTITY_HUB": 1,
+        "T2_KV_16WORD_NULL_AND_ROPE_W1011E": 0,
+        "T3_SINKS_WOODBURY_AND_IDE_ROTATION": 0,
+        "T4_ATLAS_BASES_WALL2_WALL5": 0,
+        "T5_W1011F_GPA_OOD_AND_HOLONOMY": 0,
+        "T6_W1011G_PTQ_KNEES_AND_KAGGLE_PVF": 0,
+        "T7_M97_ANCESTORS_AND_GUTENBERG": 1
+      },
+      "forbidden_in_active_ridges": [
+        "HotpotQA",
+        "W10-11E",
+        "Woodbury",
+        "MATH-500",
+        "WHT64",
+        "W10-11F",
+        "Wall 5"
+      ]
+    }
+  }
+}

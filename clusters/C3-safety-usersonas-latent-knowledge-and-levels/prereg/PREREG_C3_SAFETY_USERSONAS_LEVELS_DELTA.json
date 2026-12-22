@@ -1,0 +1,100 @@
+{
+  "schema": "atlas_nonflat_replication_prereg/v1",
+  "response_id": "PK-004",
+  "status": "STAGE_0_PRE_REGISTERED_NOT_YET_EXECUTED",
+  "certifies_zero_unknowns": false,
+  "what_we_cannot_say": "All five joint Stage-0 gates (U1-U5) remain unexecuted beyond sealed W10-11C V100 runs (att-f5c0a4fd); M_0 = 1.0.",
+  "target_work": {
+    "title": "Cluster C3: Safety Transfer, Latent Knowledge, Usersonas & 4-Level Interpretability (4 arXiv PDFs + 21 Sciscape Reports)",
+    "lead_arxiv": "arXiv:2612.29034",
+    "cluster_arxiv_ids": [
+      "2612.11053",
+      "2612.17246",
+      "2612.29034",
+      "2612.06379"
+    ],
+    "pdf_url": "https://arxiv.org/pdf/2612.29034",
+    "pdf_sha256": "bb5f3ebdccb97d49d42c46e94328cd6cbcdd1f475ed83d1ea8891d0e5e8af28a",
+    "pdf_pages": 126,
+    "pdf_bytes": 4703088,
+    "cluster_pdfs": [
+      {
+        "slug": "arxiv_2612.11053",
+        "pages": 12,
+        "bytes": 749750,
+        "sha256": "9281a9ebf455e41e60db8d6d597ae3c3b84d5edec43a579dbda9d147ed0539db",
+        "url": "https://arxiv.org/pdf/2612.11053"
+      },
+      {
+        "slug": "arxiv_2612.17246",
+        "pages": 83,
+        "bytes": 15584880,
+        "sha256": "de43159d128362a370b815d3a01dbcf4f3437efb8413011d766ba9d55bb3668a",
+        "url": "https://arxiv.org/pdf/2612.17246"
+      },
+      {
+        "slug": "arxiv_2612.29034",
+        "pages": 126,
+        "bytes": 4703088,
+        "sha256": "bb5f3ebdccb97d49d42c46e94328cd6cbcdd1f475ed83d1ea8891d0e5e8af28a",
+        "url": "https://arxiv.org/pdf/2612.29034"
+      },
+      {
+        "slug": "arxiv_2612.06379",
+        "pages": 28,
+        "bytes": 1290684,
+        "sha256": "3440d823363e196cdf26cfec5801e3031182db4a0a983afbbedfef53233d8220",
+        "url": "https://arxiv.org/pdf/2612.06379"
+      }
+    ]
+  },
+  "inherited_nogood_range": "NG-REC-01..72",
+  "new_nogoods": [
+    "NG-REC-73",
+    "NG-REC-74",
+    "NG-REC-75",
+    "NG-REC-76"
+  ],
+  "delta_reporting_contract": {
+    "zero_fabricated_numbers": true,
+    "ville_e_value_stage0": 1.0,
+    "alpha_anytime": 0.05
+  },
+  "locked_falsification_gates": [
+    {
+      "gate_id": "U1",
+      "chapter": "Wang 21 Sciscape Reports & 2612.17246 vs Atlas LTPH & W10-11C",
+      "metric": "Paired randomized donor-only fact transfer vs norm-matched noise, mean-key, uniform-scaling, identity-hub, and outlier-clipped controls",
+      "falsifies_target_if": "Donor transfer fails to beat norm-matched noise, mean-key, and uniform-scaling controls on paired discordance (M_t >= 20) or varies > +-5% under outlier clipping.",
+      "falsifies_atlas_if": "Atlas k=64/128 hub fails to beat model-free identity-hub or norm-matched noise nulls on disjoint donor-only items or trails ridge_lam20 on >= 50% of W10-11C pairs."
+    },
+    {
+      "gate_id": "U2",
+      "chapter": "2612.06379, Meyer, Ng & Parfenov/Parab vs Atlas [00]/GH3/SA3",
+      "metric": "Live causal steering on value dilemmas, Meyer middle-layer abstract bands, and RWKV-7 -> Llama-3.2 with shuffled-donor nulls",
+      "falsifies_target_if": "High-CKA value-dilemma maps remain < +10 pp functional lift or RWKV-7 -> Llama fails paired shuffled-donor null (M_t < 20).",
+      "falsifies_atlas_if": "Atlas multi-band local tangent steering fails >= 50% OOD behavioral lift or fails to close [00] live steering on RWKV-7 -> Llama and Gemma-4 <-> Qwen3.5."
+    },
+    {
+      "gate_id": "U3",
+      "chapter": "2612.11053 CRT, Gupta, Lie, Palnitkar vs W10-11C",
+      "metric": "Multi-turn adaptive StrongREJECT safety with independent threshold recalibration, uniform-scaling nulls, benign-refusal cap, and <= 0.4% utility drop",
+      "falsifies_target_if": "Recalibrated CRT pops M_5 = 32 > 20 for > 20% gate attenuation (mean_gate < 0.752 below 0.94), fails to beat uniform scaling on multi-turn StrongREJECT, or erodes guardrails > 2 pp.",
+      "falsifies_atlas_if": "Atlas refusal-anchor local-tangent steering fails >= 80% multi-turn StrongREJECT at <= 0.4% utility drop and <= 10 pp benign refusal tax."
+    },
+    {
+      "gate_id": "U4",
+      "chapter": "2612.29034 Usersonas vs behavioral persona control",
+      "metric": "Template-decoupled assistant-side persona intervention measuring behavioral reply shift independently of self-report",
+      "falsifies_target_if": "Assistant-role interventions shift self-report (>= 20 pp) while shifting behavioral reply treatment by < 5 pp.",
+      "falsifies_atlas_if": "Local-tangent persona transport fails to decouple assistant treatment from template-token artifacts (> 20% variance from delimiters)."
+    },
+    {
+      "gate_id": "U5",
+      "chapter": "2612.17246 elicitation cost vs Atlas Studies 1253/1339 & Wall 5",
+      "metric": "Ville anytime stability under K=3 adapters, outlier clipping, INT4/IQ2 quantization, and full elicitation/probing Joule billing",
+      "falsifies_target_if": "Latent-knowledge elicitation overhead consumes >= 50% of gross inference/safety budget or collapses > 15 pp under INT4.",
+      "falsifies_atlas_if": "Quantized multi-adapter local hubs exceed 10 pp OOD drop, non-zero KL blow-up, or >= 50% probe overhead."
+    }
+  ]
+}
