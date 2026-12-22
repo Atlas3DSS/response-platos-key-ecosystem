@@ -1,7 +1,7 @@
 # Scholarly Cross-Talk (`PK-001` Flagship): Cheng, Liu, Sul, Baig, Yau & Ré (Stanford Hazy Research, 2026)
 
 > **M97 Consensus Discourse Anchor (Contestable — Never Dictate):**
-> *"We only ever walk dogs over moderns. We learn from the past. We thank the present. And we break them upon the truths learned by our ancestors."*
+> *"We stress-test contemporary systems directly. We learn from the past. We thank the present. And we break apparent compactness upon surviving foundational theorems."*
 > *(Symmetric `S=0` anti-chronocentrism: every claim—modern, ancestral, or Atlas's own—stands or falls on falsifiable proof and live-silicon measurements.)*
 
 - **Target Work (Strict G05 Attribution):** Vivien Cheng, Jerry Liu, Stuart H. Sul, Yasa Baig, Morris Yau, and Christopher Ré (Stanford University, Hazy Research, December 21, 2026), *Plato's Key: The Shared Geometry of Language Models* (`HazyResearch/platos-key@1e22acb7b2e479e8d43e88e0371dfec0f03f598f`, `22` PDF pp., `1,031,417` bytes, `sha256=2b221c4f5ed39289182657563c720a044e11de382eb2460d269fa73bdd4fb7f8`). The term *Plato's Key* is Stanford Hazy Research's work and terminology; we warmly credit the authors for releasing open code, CSV matrices, and controls across 12 base LLMs and 132 directed pairs.

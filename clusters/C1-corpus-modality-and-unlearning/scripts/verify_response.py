@@ -58,6 +58,8 @@ FORBIDDEN_STYLE_PATTERNS = [
     r"\brock-solid\b",
     r"\btrivially\b",
     r"\bdelve\b",
+    r"\bwalk(?:ing|ed|s)?\s+(?:the\s+|our\s+)?(?:4|four\s+)?dogs?\b",
+    r"\b(?:4|four|two|three|cross)[\s-]+dogs?\b",
 ]
 
 LAYER_CAPS = {
@@ -476,7 +478,7 @@ def main() -> int:
 
     # Track-B G05 Attribution, M97 Contestable Anchor & ESSAY_IV <-> PREREG Threshold Alignment Guard
     readme_txt = (ROOT / "README.md").read_text(encoding="utf-8")
-    if "We only ever walk dogs over moderns." not in readme_txt:
+    if "We stress-test contemporary systems directly." not in readme_txt:
         errors.append("MISSING_M97_ANCHOR_IN_README")
     if "Hazy Research" not in readme_txt or "Cheng" not in readme_txt:
         errors.append("MISSING_G05_HAZY_ATTRIBUTION_IN_README")

@@ -1,7 +1,7 @@
 # Scholarly Cross-Talk & Ancestral Audit Hub: Stanford Hazy Research's *Plato's Key* Ecosystem (`NG-REC-01..76`)
 
 > **M97 Consensus Discourse Anchor (Contestable — Never Dictate):**
-> *"We only ever walk dogs over moderns. We learn from the past. We thank the present. And we break them upon the truths learned by our ancestors."*
+> *"We stress-test contemporary systems directly. We learn from the past. We thank the present. And we break apparent compactness upon surviving foundational theorems."*
 > *(Symmetric `S=0` anti-chronocentrism: every claim—modern, ancestral, or Atlas's own—stands or falls on falsifiable proof and live-silicon measurements.)*
 
 ## Attention Strip (89 words)

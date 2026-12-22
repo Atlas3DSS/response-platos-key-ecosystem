@@ -1,7 +1,7 @@
 # Scholarly Cross-Talk (`PK-003` Cluster C2): Unified Coordinate Frames, KV Swarms & Weight Imprinting
 
 > **M97 Consensus Discourse Anchor (Contestable — Never Dictate):**
-> *"We only ever walk dogs over moderns. We learn from the past. We thank the present. And we break them upon the truths learned by our ancestors."*
+> *"We stress-test contemporary systems directly. We learn from the past. We thank the present. And we break apparent compactness upon surviving foundational theorems."*
 > *(Symmetric `S=0` anti-chronocentrism: every claim—modern, ancestral, or Atlas's own—stands or falls on falsifiable proof and live-silicon measurements.)*
 
 - **Target Cluster Scope (Strict G05 Attribution to Hazy Research & All C2 Authors):** Two open-PDF arXiv follow-ups extending Stanford Hazy Research's *Plato's Key* (Cheng, Liu, Sul, Baig, Yau & Ré 2026) plus two frozen technical whitepapers (`4` frozen PDFs, `124` total pages) and five community benchmark repositories:
