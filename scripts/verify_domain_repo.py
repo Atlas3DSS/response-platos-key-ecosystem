@@ -4,48 +4,33 @@
 from __future__ import annotations
 
 import argparse
+import ast
 import hashlib
 import json
-import re
-import subprocess
 import sys
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parent.parent
+SCRIPT_DIR = Path(__file__).resolve().parent
+if str(SCRIPT_DIR) not in sys.path:
+    sys.path.insert(0, str(SCRIPT_DIR))
 
-FORBIDDEN_PATH_PATTERNS = [
-    r"(?<![A-Za-z0-9.-])/home/[a-zA-Z0-9._-]+",
-    r"(?<![A-Za-z0-9.-])/Users/[a-zA-Z0-9._-]+",
-    r"[A-Za-z]:\\Users\\[a-zA-Z0-9._-]+",
-]
-
-# SHA-256[:16] lowercase token & phrase hashes for internal-only codenames (zero plaintext in public scripts)
-FORBIDDEN_TOKEN_SHA256_16 = frozenset(
-    {
-        "6c75189518f5fd03",
-        "7a36bf07519a2319",
-        "2c7a92cb7e394033",
-        "43c46b9167528623",
-        "25fcc7018bc44681",
-        "6761bca9dc5f3303",
-        "ef77165974a42e40",
-        "5bfd8eeac26f2ee9",
-    }
+from verify_common import (  # noqa: E402
+    ATTN_LABEL_RE,
+    ATTN_STRIP_RE,
+    FORBIDDEN_STYLE_RES,
+    G05_MISATTR_RE,
+    check_gfm_tables,
+    check_links,
+    is_nonneg_int,
+    is_valid_nonzero_sha256,
+    scan_forbidden_leaks,
+    tracked_files,
+    verify_response_unit,
+    word_count,
+    write_sums,
 )
-FORBIDDEN_PHRASE_SHA256_16 = frozenset({"8612bfb2863a44c8"})
-FORBIDDEN_PREFIX_LENS = (5, 11, 12, 13, 15, 16, 24)
 
-FORBIDDEN_STYLE_PATTERNS = [
-    r"This isn't [^\n]{1,60} — it's ",
-    r"This is not [^\n]{1,60} — it is ",
-    r"\bSounds obvious, right\?",
-    r"\bAnd here's the kicker:",
-    r"\brock-solid\b",
-    r"\btrivially\b",
-    r"\bdelve\b",
-    r"\bwalk(?:ing|ed|s)?\s+(?:the\s+|our\s+)?(?:4|four\s+)?dogs?\b",
-    r"\b(?:4|four|two|three|cross)[\s-]+dogs?\b",
-]
+ROOT = SCRIPT_DIR.parent
 
 REQUIRED_ARXIV_IDS = (
     "2612.12233", "2612.15723", "2612.18595", "2612.22508",
@@ -70,132 +55,9 @@ EXPECTED_16PDF_IDENTITIES = {'arxiv_2612.01594': ('PK-002', 24, 2580920, '692ed8
 EXPECTED_16PDF_ANCESTOR_MATRIX = {'arxiv_2612.01594': {'raw': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}, 'true': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}}, 'arxiv_2612.02712': {'raw': {'Schonemann': 0, 'Gower': 1, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 11, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}, 'true': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 11, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}}, 'arxiv_2612.06379': {'raw': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}, 'true': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}}, 'arxiv_2612.08683': {'raw': {'Schonemann': 1, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}, 'true': {'Schonemann': 1, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}}, 'arxiv_2612.09098': {'raw': {'Schonemann': 0, 'Gower': 2, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}, 'true': {'Schonemann': 0, 'Gower': 2, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}}, 'arxiv_2612.11053': {'raw': {'Schonemann': 1, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}, 'true': {'Schonemann': 1, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}}, 'arxiv_2612.12233': {'raw': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 1}, 'true': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}}, 'arxiv_2612.15723': {'raw': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}, 'true': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}}, 'arxiv_2612.17246': {'raw': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 2, 'Blackwell': 0, 'Ville': 0}, 'true': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}}, 'arxiv_2612.18595': {'raw': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}, 'true': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}}, 'arxiv_2612.22508': {'raw': {'Schonemann': 2, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}, 'true': {'Schonemann': 2, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}}, 'arxiv_2612.29034': {'raw': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}, 'true': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}}, 'code_vernij_platos_imprint_pdf': {'raw': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}, 'true': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}}, 'flagship_platos_key': {'raw': {'Schonemann': 3, 'Gower': 1, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}, 'true': {'Schonemann': 3, 'Gower': 1, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}}, 'writeup_ide_weight_edits_pdf': {'raw': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}, 'true': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}}, 'writeup_reid_symposion_pdf': {'raw': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}, 'true': {'Schonemann': 0, 'Gower': 0, 'Hotelling': 0, 'Cartan': 0, 'Riemann': 0, 'Kruskal': 0, 'Hurwitz': 0, 'Fisher': 0, 'Blackwell': 0, 'Ville': 0}}}
 
 
-def scan_forbidden_leaks(text: str) -> list[str]:
-    hits: list[str] = []
-    for pat in FORBIDDEN_PATH_PATTERNS:
-        if re.search(pat, text):
-            hits.append(f"path:{pat}")
-    seen_toks: set[str] = set()
-    for raw in re.findall(r"/[A-Za-z0-9._-]+/[A-Za-z0-9._-]+|[A-Za-z0-9_-]{5,}", text):
-        low = raw.lower()
-        if low in seen_toks:
-            continue
-        seen_toks.add(low)
-        h = hashlib.sha256(low.encode("utf-8")).hexdigest()[:16]
-        if h in FORBIDDEN_TOKEN_SHA256_16:
-            hits.append(f"sha256:{h}")
-            continue
-        for plen in FORBIDDEN_PREFIX_LENS:
-            if len(low) >= plen:
-                hp = hashlib.sha256(low[:plen].encode("utf-8")).hexdigest()[:16]
-                if hp in FORBIDDEN_TOKEN_SHA256_16:
-                    hits.append(f"sha256_prefix:{hp}")
-                    break
-    words = [w.lower() for w in re.findall(r"[A-Za-z]+", text)]
-    seen_tri: set[str] = set()
-    for i in range(len(words) - 2):
-        tri = f"{words[i]} {words[i+1]} {words[i+2]}"
-        if tri in seen_tri:
-            continue
-        seen_tri.add(tri)
-        ht = hashlib.sha256(tri.encode("utf-8")).hexdigest()[:16]
-        if ht in FORBIDDEN_PHRASE_SHA256_16:
-            hits.append(f"sha256_phrase:{ht}")
-    return hits
-
-
-def word_count(text: str) -> int:
-    return len(re.findall(r"\b[\w'-]+\b", text))
-
-
-def sha256_file(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
-
-
-def is_valid_nonzero_sha256(val: object) -> bool:
-    return isinstance(val, str) and bool(re.fullmatch(r"[0-9a-f]{64}", val)) and val != "0" * 64
-
-
-def is_nonneg_int(val: object) -> bool:
-    return not isinstance(val, bool) and isinstance(val, int) and val >= 0
-
-
-def tracked_files() -> list[Path]:
-    out = []
-    for p in sorted(ROOT.rglob("*")):
-        if not p.is_file():
-            continue
-        rel = p.relative_to(ROOT)
-        if rel.parts[0] == ".git" or rel.as_posix() == "SHA256SUMS.txt" or "__pycache__" in rel.parts:
-            continue
-        out.append(p)
-    return out
-
-
-def write_sums() -> None:
-    lines = [f"{sha256_file(p)}  {p.relative_to(ROOT).as_posix()}" for p in tracked_files()]
-    (ROOT / "SHA256SUMS.txt").write_text("\n".join(lines) + "\n", encoding="utf-8")
-
-
 def extract_attn_strip(text: str) -> str:
-    m = re.search(r"^## Attention Strip[^\n]*\n(.*?)(?=^---$|^### |^## |\Z)", text, flags=re.MULTILINE | re.DOTALL)
+    m = ATTN_STRIP_RE.search(text)
     return m.group(1).strip() if m else ""
-
-
-def check_links(md_path: Path, text: str, errors: list[str]) -> None:
-    for target in re.findall(r"\[[^\]]+\]\(([^)]+)\)", text):
-        if target.startswith(("http://", "https://", "mailto:", "#")):
-            continue
-        clean = target.split("#", 1)[0]
-        if not clean:
-            continue
-        if not (md_path.parent / clean).resolve().exists():
-            errors.append(f"BROKEN_LINK in {md_path.relative_to(ROOT)}: {target}")
-
-
-def _split_gfm_row(line: str) -> list[str]:
-    stripped = line.strip()
-    if stripped.startswith("|"):
-        stripped = stripped[1:]
-    if stripped.endswith("|") and not stripped.endswith("\\|"):
-        stripped = stripped[:-1]
-    return re.split(r"(?<!\\)\|", stripped)
-
-
-def check_gfm_tables(rel: str, text: str, errors: list[str]) -> None:
-    lines = text.splitlines()
-    in_code = False
-    i = 0
-    while i < len(lines):
-        line = lines[i]
-        if line.lstrip().startswith("```"):
-            in_code = not in_code
-            i += 1
-            continue
-        if in_code:
-            i += 1
-            continue
-        if line.lstrip().startswith("|"):
-            block: list[tuple[int, str]] = []
-            while i < len(lines) and lines[i].lstrip().startswith("|"):
-                block.append((i + 1, lines[i]))
-                i += 1
-            if len(block) < 2:
-                errors.append(f"MALFORMED_GFM_TABLE in {rel}:{block[0][0]}: single-row table")
-                continue
-            header_cols = len(_split_gfm_row(block[0][1]))
-            sep_cells = _split_gfm_row(block[1][1])
-            if len(sep_cells) != header_cols or not all(re.fullmatch(r"\s*:?-{3,}:?\s*", c) for c in sep_cells):
-                errors.append(f"MALFORMED_GFM_SEPARATOR in {rel}:{block[1][0]}: expected {header_cols} delimiter cells")
-            for lineno, row in block:
-                cols = len(_split_gfm_row(row))
-                if cols != header_cols:
-                    errors.append(f"GFM_COLUMN_MISMATCH in {rel}:{lineno}: got {cols} cols, expected {header_cols}")
-                for span in re.findall(r"`[^`]+`|\$[^$]+\$", row):
-                    if re.search(r"(?<!\\)\|", span):
-                        errors.append(f"UNESCAPED_GFM_TABLE_PIPE in {rel}:{lineno}: {span}")
-        else:
-            i += 1
 
 
 def main() -> int:
@@ -204,6 +66,25 @@ def main() -> int:
     args = ap.parse_args()
 
     errors: list[str] = []
+    safe_toks: set[str] = set()
+    safe_tris: set[str] = set()
+    text_cache: dict[Path, str] = {}
+    hash_cache: dict[Path, str] = {}
+    leak_checked: set[Path] = set()
+
+    def _read_and_hash(p: Path) -> tuple[str, str]:
+        rp = p.resolve()
+        if rp in text_cache and rp in hash_cache:
+            return text_cache[rp], hash_cache[rp]
+        raw = p.read_bytes()
+        txt = raw.decode("utf-8")
+        dig = hashlib.sha256(raw).hexdigest()
+        text_cache[rp] = txt
+        hash_cache[rp] = dig
+        return txt, dig
+
+    def _read_text(p: Path) -> str:
+        return _read_and_hash(p)[0]
 
     for pc in ROOT.rglob("__pycache__"):
         errors.append(f"PYCACHE_FOUND: {pc.relative_to(ROOT)}")
@@ -213,7 +94,7 @@ def main() -> int:
     lic_path = ROOT / "LICENSE"
     if not lic_path.exists():
         errors.append("MISSING_LICENSE")
-    elif "MIT + NO CLAUDE" not in lic_path.read_text(encoding="utf-8"):
+    elif "MIT + NO CLAUDE" not in _read_text(lic_path):
         errors.append("INVALID_LICENSE_EXPECTED_MITNC_1_0")
 
     root_mds = ("README.md", "ACKNOWLEDGEMENTS.md", "M97_ANCESTOR_DERIVATIONS.md", "ECOSYSTEM_G0_INVENTORY.md")
@@ -222,22 +103,21 @@ def main() -> int:
         if not mp.exists():
             errors.append(f"MISSING_ROOT_MD: {req_md}")
             continue
-        mtxt = mp.read_text(encoding="utf-8")
-        check_links(mp, mtxt, errors)
+        mtxt = _read_text(mp)
+        check_links(ROOT, mp, mtxt, errors)
         check_gfm_tables(req_md, mtxt, errors)
         if "## What We Cannot Say" not in mtxt or "certifies_zero_unknowns: false" not in mtxt:
             errors.append(f"MISSING_UNCERTAINTY_BOUNDS: {req_md}")
 
-    readme_text = (ROOT / "README.md").read_text(encoding="utf-8")
-    m = re.search(r"^## Attention Strip[^\n]*?(\d+)\s+words", readme_text, flags=re.MULTILINE)
+    readme_text = _read_text(ROOT / "README.md")
+    m = ATTN_LABEL_RE.search(readme_text)
     awc = word_count(extract_attn_strip(readme_text))
     if not m:
         errors.append("MISSING_README_ATTN_LABEL")
     elif int(m.group(1)) != awc:
         errors.append(f"README_ATTN_LABEL_MISMATCH: claims {m.group(1)}, actual {awc}")
 
-    # M97 anchor & strict G05 attribution checks
-    m97_text = (ROOT / "M97_ANCESTOR_DERIVATIONS.md").read_text(encoding="utf-8")
+    m97_text = _read_text(ROOT / "M97_ANCESTOR_DERIVATIONS.md")
     for fn, txt in (("README.md", readme_text), ("M97_ANCESTOR_DERIVATIONS.md", m97_text)):
         if M97_QUOTE not in txt:
             errors.append(f"MISSING_M97_ANCHOR: {fn}")
@@ -251,8 +131,8 @@ def main() -> int:
         if hom not in m97_text:
             errors.append(f"MISSING_HOMONYM_DISAMBIGUATION: {hom}")
 
-    rg = json.loads((ROOT / "REVERSE_GRAPH.json").read_text(encoding="utf-8"))
-    inv = json.loads((ROOT / "ECOSYSTEM_G0_INVENTORY.json").read_text(encoding="utf-8"))
+    rg = json.loads(_read_text(ROOT / "REVERSE_GRAPH.json"))
+    inv = json.loads(_read_text(ROOT / "ECOSYSTEM_G0_INVENTORY.json"))
     for label, doc in [("REVERSE_GRAPH.json", rg), ("ECOSYSTEM_G0_INVENTORY.json", inv)]:
         if doc.get("certifies_zero_unknowns") is not False:
             errors.append(f"{label} certifies_zero_unknowns must be false")
@@ -437,10 +317,9 @@ def main() -> int:
             if not isinstance(rp, str) or not rp.startswith(prefix) or not (ROOT / rp).exists():
                 errors.append(f"{rid} PATH_CONFINEMENT_OR_MISSING ({key}): {rp}")
 
-        # Cross-check unit PREREG new_nogoods, inherited_nogood_range & exact PDF slug/sha/bytes/pages against hub inventory
         pr_path = ROOT / resp.get("preregistration", "")
         if pr_path.is_file():
-            pr_doc = json.loads(pr_path.read_text(encoding="utf-8"))
+            pr_doc = json.loads(_read_text(pr_path))
             if pr_doc.get("response_id") != rid:
                 errors.append(f"{rid} PREREG_UNIT_ID_MISMATCH: {pr_doc.get('response_id')}")
             if rid in ng_ids_by_unit and pr_doc.get("new_nogoods") != ng_ids_by_unit[rid]:
@@ -490,7 +369,7 @@ def main() -> int:
             if not fp.name.startswith(f"{lvl}_") or not fp.exists():
                 errors.append(f"{rid} MISSING_OR_MISNAMED_LAYER: {rel_p}")
                 continue
-            wc = word_count(fp.read_text(encoding="utf-8"))
+            wc = word_count(_read_text(fp))
             cap = limits[lvl]["max_words"]
             if wc > cap:
                 errors.append(f"ATTN_LIMIT_EXCEEDED: {rel_p} has {wc} > {cap} words")
@@ -499,12 +378,21 @@ def main() -> int:
         if not inner_v.exists():
             errors.append(f"MISSING_INNER_VERIFIER ({rid})")
         else:
-            cmd = [sys.executable, "-B", "-W", "error", str(inner_v)]
-            if args.write_sums:
-                cmd.append("--write-sums")
-            res = subprocess.run(cmd, capture_output=True, text=True)
-            if res.returncode != 0:
-                errors.append(f"INNER_VERIFY_FAIL ({rid}): {res.stdout}\n{res.stderr}")
+            try:
+                ast.parse(_read_text(inner_v), filename=str(inner_v))
+            except SyntaxError as exc:
+                errors.append(f"INNER_VERIFIER_SYNTAX_ERROR ({rid}): {exc}")
+            rc, unit_errs, _summary = verify_response_unit(
+                ROOT / root_rel,
+                write_sums_flag=args.write_sums,
+                safe_toks=safe_toks,
+                safe_tris=safe_tris,
+                text_cache=text_cache,
+                hash_cache=hash_cache,
+                leak_checked=leak_checked,
+            )
+            if rc != 0:
+                errors.append(f"INNER_VERIFY_FAIL ({rid}): {'; '.join(unit_errs)}")
 
     if seen_rids != VALID_UNIT_ID_SET:
         errors.append(f"UNIT_SET_MISMATCH: {sorted(seen_rids)}")
@@ -516,20 +404,29 @@ def main() -> int:
         errors.append(f"PDF_COVERAGE_MISMATCH: got {len(covered_pdfs)}/16")
 
     if args.write_sums:
-        write_sums()
+        write_sums(ROOT)
 
-    for p in tracked_files():
+    all_files = tracked_files(ROOT)
+    cur_hashes: dict[str, str] = {}
+    for p in all_files:
         rel = p.relative_to(ROOT).as_posix()
-        txt = p.read_text(encoding="utf-8")
-        for hit in scan_forbidden_leaks(txt):
-            errors.append(f"FORBIDDEN_LEAK ({hit}) in {rel}")
+        rp = p.resolve()
+        txt, dig = _read_and_hash(p)
+        cur_hashes[rel] = dig
+        if rp not in leak_checked:
+            for hit in scan_forbidden_leaks(txt, safe_toks=safe_toks, safe_tris=safe_tris):
+                errors.append(f"FORBIDDEN_LEAK ({hit}) in {rel}")
         if p.suffix in (".md", ".json"):
-            if re.search(r"Atlas(?:'s|’s)?\s+Plato(?:'s|’s)?\s+Key|our\s+Plato(?:'s|’s)?\s+Key", txt, flags=re.IGNORECASE):
+            if G05_MISATTR_RE.search(txt):
                 errors.append(f"G05_MISATTRIBUTION_VIOLATION in {rel}")
-        if not rel.endswith("scripts/verify_domain_repo.py") and not rel.endswith("scripts/verify_response.py"):
-            for pat in FORBIDDEN_STYLE_PATTERNS:
-                if re.search(pat, txt, flags=re.IGNORECASE):
-                    errors.append(f"FORBIDDEN_STYLE ({pat}) in {rel}")
+        if (
+            not rel.endswith("scripts/verify_domain_repo.py")
+            and not rel.endswith("scripts/verify_response.py")
+            and rel != "scripts/verify_common.py"
+        ):
+            for raw_pat, pat in FORBIDDEN_STYLE_RES:
+                if pat.search(txt):
+                    errors.append(f"FORBIDDEN_STYLE ({raw_pat}) in {rel}")
 
     sums_path = ROOT / "SHA256SUMS.txt"
     if not sums_path.exists():
@@ -540,8 +437,7 @@ def main() -> int:
             if line.strip():
                 h, rel = line.split("  ", 1)
                 rec[rel] = h
-        cur = {p.relative_to(ROOT).as_posix(): sha256_file(p) for p in tracked_files()}
-        if rec != cur:
+        if rec != cur_hashes:
             errors.append("SHA256SUMS_MISMATCH")
 
     if errors:
@@ -553,7 +449,7 @@ def main() -> int:
     print(
         f"VERIFY_DOMAIN_REPO: PASS "
         f"(units={len(responses)}, pdfs=16, pages=545, urls=116, deferred_bot_gate=8, "
-        f"silicon_runs=6, nogoods={len(running_ng)}, tracked_files={len(tracked_files())}, "
+        f"silicon_runs=6, nogoods={len(running_ng)}, tracked_files={len(all_files)}, "
         f"reverse_graph_attn=OK, m97=OK, g05=OK, sha256sums=OK, leaks=0)"
     )
     return 0

@@ -1,0 +1,217 @@
+{
+  "schema": "atlas_phase2_substrate_decomposition/v1",
+  "repo": "response-platos-key-ecosystem",
+  "phase": "phase2_atomic_substrate_decomposition",
+  "transition": "t1->t2",
+  "t1_commit_sha": "3a0f7ad",
+  "status": "DECOMPOSED_PUSHED_DOWN",
+  "note": "Eliminated 35 exact-duplicate functions (70.0% -> 0.0% duplication, 1,438 -> 0 duplicated lines) and 2 1-of-N drift outliers across 5 verifier scripts by extracting one canonical pure-stdlib module (scripts/verify_common.py) with T1 precompiled regex FSAs, T0 verified-safe token/prefix/trigram memoization, single-pass file read+SHA-256 caching, and 17-line delegating unit entrypoints, cutting Python LOC by 57.4% (2,772 -> 1,181) and full CLI wall time by 1.944x (709.09 ms -> 364.72 ms).",
+  "certifies_zero_unknowns": false,
+  "hardware_and_runtime": {
+    "os": "Linux",
+    "python": "python3 (pure Python stdlib, CPU)",
+    "dependencies": [
+      "python_stdlib"
+    ],
+    "gpu_required": false
+  },
+  "tier_summary": {
+    "T0_VL_EXACT": [
+      "scripts/verify_common.py:FORBIDDEN_TOKEN_SHA256_16",
+      "scripts/verify_common.py:FORBIDDEN_PHRASE_SHA256_16",
+      "scripts/verify_common.py:FORBIDDEN_PREFIX_LENS",
+      "scripts/verify_common.py:LAYER_CAPS",
+      "scripts/verify_common.py:EXPECTED_GATE_IDS",
+      "scripts/verify_common.py:sha256_file",
+      "scripts/verify_common.py:is_valid_nonzero_sha256",
+      "scripts/verify_common.py:is_nonneg_int",
+      "scripts/verify_common.py:write_sums",
+      "scripts/verify_domain_repo.py:EXPECTED_16PDF_IDENTITIES",
+      "scripts/verify_domain_repo.py:EXPECTED_16PDF_ANCESTOR_MATRIX",
+      "ECOSYSTEM_G0_INVENTORY.json",
+      "REVERSE_GRAPH.json",
+      "SHA256SUMS.txt"
+    ],
+    "T1_NGRAM_LUT": [
+      "scripts/verify_common.py:FORBIDDEN_PATH_RES",
+      "scripts/verify_common.py:FORBIDDEN_STYLE_RES",
+      "scripts/verify_common.py:TOKEN_SCAN_RE",
+      "scripts/verify_common.py:WORD_ALPHA_RE",
+      "scripts/verify_common.py:WORD_COUNT_RE",
+      "scripts/verify_common.py:LINK_RE",
+      "scripts/verify_common.py:GFM_SPLIT_RE",
+      "scripts/verify_common.py:GFM_SEP_RE",
+      "scripts/verify_common.py:GFM_SPAN_RE",
+      "scripts/verify_common.py:UNESCAPED_PIPE_RE",
+      "scripts/verify_common.py:G05_MISATTR_RE",
+      "scripts/verify_common.py:ATTN_LABEL_RE",
+      "scripts/verify_common.py:ATTN_STRIP_RE",
+      "scripts/verify_common.py:scan_forbidden_leaks",
+      "scripts/verify_common.py:word_count",
+      "scripts/verify_common.py:extract_section",
+      "scripts/verify_common.py:check_attn_label",
+      "scripts/verify_common.py:check_links",
+      "scripts/verify_common.py:_split_gfm_row",
+      "scripts/verify_common.py:check_gfm_tables",
+      "scripts/verify_common.py:_extract_num_tokens",
+      "scripts/verify_domain_repo.py:extract_attn_strip"
+    ],
+    "T2_LOW_LEVEL_KERNEL": [
+      "scripts/verify_common.py:tracked_files",
+      "scripts/verify_common.py:verify_response_unit",
+      "scripts/verify_common.py:run_verify_response_cli",
+      "scripts/verify_domain_repo.py:main",
+      "flagship/cheng-2026-platos-key/scripts/verify_response.py",
+      "clusters/C1-corpus-modality-and-unlearning/scripts/verify_response.py",
+      "clusters/C2-shared-frames-kv-and-weight-imprinting/scripts/verify_response.py",
+      "clusters/C3-safety-usersonas-latent-knowledge-and-levels/scripts/verify_response.py"
+    ],
+    "T3_MINIMAL_NEURAL_RESIDUAL": []
+  },
+  "modules": [
+    {
+      "path": "scripts/verify_common.py",
+      "tier": "T1_NGRAM_LUT",
+      "substrate": "Canonical pure-stdlib T0 cryptographic/schema verifier + T1 precompiled regex FSAs + T2 unit validator shared across hub and all 4 PK units",
+      "functions": [
+        {
+          "name": "scan_forbidden_leaks",
+          "tier": "T1_NGRAM_LUT",
+          "action": "DEDUPLICATED_AND_PUSHED_DOWN_T1_FSA_AND_T0_PREFIX_CACHE",
+          "change": "Unified 5 identical copies into 1 canonical function with precompiled regexes and verified-safe token/prefix/trigram memoization"
+        },
+        {
+          "name": "word_count",
+          "tier": "T1_NGRAM_LUT",
+          "action": "DEDUPLICATED_AND_PRECOMPILED"
+        },
+        {
+          "name": "sha256_file",
+          "tier": "T0_VL_EXACT",
+          "action": "DEDUPLICATED_AND_C_DIGEST"
+        },
+        {
+          "name": "is_valid_nonzero_sha256",
+          "tier": "T0_VL_EXACT",
+          "action": "HOISTED_AND_PRECOMPILED"
+        },
+        {
+          "name": "is_nonneg_int",
+          "tier": "T0_VL_EXACT",
+          "action": "HOISTED_TO_SHARED_CORE"
+        },
+        {
+          "name": "tracked_files",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "action": "DEDUPLICATED_5_TO_1"
+        },
+        {
+          "name": "write_sums",
+          "tier": "T0_VL_EXACT",
+          "action": "DEDUPLICATED_5_TO_1"
+        },
+        {
+          "name": "extract_section",
+          "tier": "T1_NGRAM_LUT",
+          "action": "DEDUPLICATED_4_TO_1"
+        },
+        {
+          "name": "check_attn_label",
+          "tier": "T1_NGRAM_LUT",
+          "action": "DEDUPLICATED_4_TO_1"
+        },
+        {
+          "name": "check_links",
+          "tier": "T1_NGRAM_LUT",
+          "action": "DEDUPLICATED_5_TO_1"
+        },
+        {
+          "name": "_split_gfm_row",
+          "tier": "T1_NGRAM_LUT",
+          "action": "DEDUPLICATED_5_TO_1"
+        },
+        {
+          "name": "check_gfm_tables",
+          "tier": "T1_NGRAM_LUT",
+          "action": "DEDUPLICATED_5_TO_1"
+        },
+        {
+          "name": "_extract_num_tokens",
+          "tier": "T1_NGRAM_LUT",
+          "action": "DEDUPLICATED_4_TO_1"
+        },
+        {
+          "name": "verify_response_unit",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "action": "DEDUPLICATED_4_TO_1_AND_SINGLE_PASS_CACHE",
+          "change": "Unified four 551-LOC copies of verify_response.py into one reusable in-process validator sharing single-pass text/hash/safe-token caches"
+        },
+        {
+          "name": "run_verify_response_cli",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "action": "SHARED_CLI_RUNNER"
+        }
+      ]
+    },
+    {
+      "path": "scripts/verify_domain_repo.py",
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "Hub-level T0/T1/T2 cross-check verifier delegating unit validation in-process to scripts/verify_common.py",
+      "functions": [
+        {
+          "name": "extract_attn_strip",
+          "tier": "T1_NGRAM_LUT",
+          "action": "PUSHED_DOWN_PRECOMPILED_FSA"
+        },
+        {
+          "name": "main",
+          "tier": "T2_LOW_LEVEL_KERNEL",
+          "action": "PUSHED_DOWN_IN_PROCESS_SHARED_CACHE",
+          "change": "Replaced 4 subprocess Python spawns and redundant file/leak scans with in-process verify_response_unit + ast.parse wrapper check and shared T0 text/hash/leak caches",
+          "parity": "exact VERIFY_DOMAIN_REPO PASS + all 4 standalone verify_response.py PASS under PYTHONHASHSEED=0 -B -W error",
+          "measured_delta": {
+            "workload": "Full hub + 4-unit verification (101 tracked files, 5 reps median CLI subprocess CPU)",
+            "t1_ms": 709.09,
+            "t2_ms": 364.72,
+            "speedup_x": 1.944,
+            "raw_loc_t1": 2772,
+            "raw_loc_t2": 1181,
+            "raw_bytes_t1": 135423,
+            "raw_bytes_t2": 58764,
+            "t0_exact_dup_funcs_t1": 35,
+            "t0_exact_dup_funcs_t2": 0
+          },
+          "kill_predicate": "Reject if any hub or unit invariant, standalone verify_response.py CLI, leak scan, G05 check, or SHA256SUMS check fails"
+        }
+      ]
+    },
+    {
+      "path": "flagship/cheng-2026-platos-key/scripts/verify_response.py",
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "17-line standalone CLI delegator into scripts/verify_common.py (reduced from 551 LOC / 25,489 B)",
+      "functions": []
+    },
+    {
+      "path": "clusters/C1-corpus-modality-and-unlearning/scripts/verify_response.py",
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "17-line standalone CLI delegator into scripts/verify_common.py (reduced from 551 LOC / 25,489 B)",
+      "functions": []
+    },
+    {
+      "path": "clusters/C2-shared-frames-kv-and-weight-imprinting/scripts/verify_response.py",
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "17-line standalone CLI delegator into scripts/verify_common.py (reduced from 551 LOC / 25,489 B)",
+      "functions": []
+    },
+    {
+      "path": "clusters/C3-safety-usersonas-latent-knowledge-and-levels/scripts/verify_response.py",
+      "tier": "T2_LOW_LEVEL_KERNEL",
+      "substrate": "17-line standalone CLI delegator into scripts/verify_common.py (reduced from 551 LOC / 25,489 B)",
+      "functions": []
+    }
+  ],
+  "limitations_and_unknowns": [
+    "Each unit's thin verify_response.py entrypoint now resolves hub-level ../../scripts/verify_common.py inside the monorepo rather than duplicating 551 LOC per directory; exporting a single unit directory standalone outside this repository requires copying scripts/verify_common.py alongside it.",
+    "All 20 pre-registered Stage-0 joint tests (U1-U5 across PK-001..PK-004) remain unexecuted documentation specifications; zero neural model weights live in this repository."
+  ]
+}
