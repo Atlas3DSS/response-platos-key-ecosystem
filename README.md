@@ -12,7 +12,7 @@ This public audit hub applies our Jacob Miller scholarly cross-talk framework sy
 
 ## Strict G05 Attribution & Scope
 
-- **Primary Originator (G05):** *Plato's Key* is Stanford Hazy Research's term and breakthrough live-patching framework (**Vivien Cheng, Jerry Liu, Stuart H. Sul, Yasa Baig, Morris Yau, Christopher Ré**, Dec 21 2026; [HazyResearch/platos-key](https://github.com/HazyResearch/platos-key) pinned at `1e22acb7b2e479e8d43e88e0371dfec0f03f598f`). We warmly thank the Hazy Research team and every follow-up author, benchmark builder, and critic cataloged in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) and [ECOSYSTEM_G0_INVENTORY.md](ECOSYSTEM_G0_INVENTORY.md).
+- **Primary Originator (G05):** *Plato's Key* is Stanford Hazy Research's term and live-patching framework (**Vivien Cheng, Jerry Liu, Stuart H. Sul, Yasa Baig, Morris Yau, Christopher Ré**, Dec 21 2026; [HazyResearch/platos-key](https://github.com/HazyResearch/platos-key) pinned at `1e22acb7b2e479e8d43e88e0371dfec0f03f598f`). We warmly thank the Hazy Research team and every follow-up author, benchmark builder, and critic cataloged in [ACKNOWLEDGEMENTS.md](ACKNOWLEDGEMENTS.md) and [ECOSYSTEM_G0_INVENTORY.md](ECOSYSTEM_G0_INVENTORY.md).
 - **Verified Stage-0 Coverage:** `16/16` frozen open PDFs (`545` pages total: `1` flagship + `12` arXiv follow-ups + `3` technical whitepapers), `116` probed ecosystem URLs (`105` open web, `2` open PDF, `1` HTML wrapper, **`8` `DEFERRED_BOT_GATE`** with zero WAF bypass), `24/24` mutually blind cross-provider panels (`12 antigravity` + `12 codex`), and `6` sealed `Tesla V100-PCIE-32GB` live-silicon verification runs (`W10-11C/D/E/F/G/M`, `att-f5c0a4fd`).
 - **Monotonic Recursive Ledger:** Inherits `NG-REC-01..60` from [phd-crosstalk-ml-systems-frontier](https://github.com/Atlas3DSS/phd-crosstalk-ml-systems-frontier) (`77c70da7ea9d`) and pops `16` new ecosystem nogoods (**`NG-REC-61..76`**).
 
@@ -36,14 +36,16 @@ This public audit hub applies our Jacob Miller scholarly cross-talk framework sy
 
 ## Sealed Live-Silicon Collision Summary (`W10-11C/D/E/F/G/M`, `att-f5c0a4fd`)
 
-| Run | Unit | Core Verified Result (`Tesla V100-PCIE-32GB`) |
-|---|---|---|
-| `W10-11C` | `PK-004` | `3` models (`6` pairs): near-zero zero-shot refusal cosines (`-0.0123..+0.0095` global, no binary threshold recorded); `k=24` beats global `6/6` on both mean cosine and `rel_l2` (factual delta `-0.2952..-0.1605`, OOD `-0.5574..-0.2376`; `top1` W/T/L `1/5/0` factual, `3/2/1` OOD), while `ridge_lam20` (`0.6959`) edges `k=24` (`0.6913`) on `Llama-3-3B->Qwen2.5-7B`. |
-| `W10-11D` | `PK-002` | Mid-layer directional invariance `cos=1.0000` (`shift rel_l2=1.4587`, though donor post-unlearn NLL stayed `0.0` without demonstrated forgetting); cross-family *Schindler* extension trails shuffled null (`6.2523` vs `6.2120` NLL; unpatched `5.5416`). |
-| `W10-11E` | `PK-003` | RoPE+GQA `1024->512` breaks global (`rel_l2=1.0576/1.2315`); local `k=20` rescues `rel_l2` (`0.8351/0.8540`) while dropping shifted `top1` (`0.1667->0.0833` K; `0.0833->0.0000` V). |
-| `W10-11F` | `PK-003` | 4-model GPA `H_3=0.0700..0.0855`: factual `0.7563` drops to `0.5726` on OOD abstract (`6.25%` top-1 on `3/4` cycles). |
-| `W10-11G` | `PK-003` | `3.000 bpw` WHT64+8-gon PTQ: `Qwen3.5-4B` `KL=0.2187` (mid FFN-skip `8.37x` safer than early) vs `Llama-3-3B` cliff (`PPL 48.77->266.06`, `KL=1.6602`). |
-| `W10-11M` | `PK-001` | Flat English mazes (`N=100` anchors, `20` mazes/`10` unseen, `12x20` decisions): Global (`97.92%`) beats local `k=20` (`96.67%`, `Ville M_t=93.72..404.27`) except Llama-bound (`95.00%` vs `91.67%` mean); separate curved fixture at `6e4d21d92825` (`H_3=2.6131`) flips to `100%` local vs `40%` global. |
+All six sealed runs executed on a single `Tesla V100-PCIE-32GB` (`32 GiB` VRAM ceiling; peak runtime VRAM was not recorded inside the sealed JSONs and remains `[00]`; active Atlas weight/activation interventions are strictly scoped to `<= 4B` models with `> 4B` models read-only/frozen).
+
+| Run | Unit | Wall Time (`V100-32GB`) | VRAM / Base Overhead (FP16) | Core Verified Result (`Tesla V100-PCIE-32GB`) |
+|---|---|---|---|---|
+| `W10-11C` | `PK-004` | `145.33 s` | `<= 32 GiB` (`[00]` peak; `k=24` bases `~240–344 KB`/pair vs global `15.7–22.0 MB`) | `3` models (`6` pairs): near-zero zero-shot refusal cosines (`-0.0123..+0.0095` global, no binary threshold recorded); `k=24` beats global `6/6` on both mean cosine and `rel_l2` (factual delta `-0.2952..-0.1605`, OOD `-0.5574..-0.2376`; `top1` W/T/L `1/5/0` factual, `3/2/1` OOD), while `ridge_lam20` (`0.6959`) edges `k=24` (`0.6913`) on `Llama-3-3B->Qwen2.5-7B`. |
+| `W10-11D` | `PK-002` | `121.99 s` | `<= 32 GiB` (`[00]` peak; `0.8B` `~1.6 GB` + `3B` `~6.4 GB`; translator `1024x3072` = `6.29 MB`) | Mid-layer directional invariance `cos=1.0000` (`shift rel_l2=1.4587`, though donor post-unlearn NLL stayed `0.0` without demonstrated forgetting); cross-family *Schindler* extension trails shuffled null (`6.2523` vs `6.2120` NLL; unpatched `5.5416`). |
+| `W10-11E` | `PK-003` | `32.34 s` | `<= 32 GiB` (`[00]` peak; `k=20` KV bases `62.2 KB` vs global `1024x512` `1.05 MB`) | RoPE+GQA `1024->512` breaks global (`rel_l2=1.0576/1.2315`); local `k=20` rescues `rel_l2` (`0.8351/0.8540`) while dropping shifted `top1` (`0.1667->0.0833` K; `0.0833->0.0000` V). |
+| `W10-11F` | `PK-003` | `31.43 s` | `<= 32 GiB` (`[00]` peak; 4-model `k=32` GPA bases `655.4 KB` total) | 4-model GPA `H_3=0.0700..0.0855`: factual `0.7563` drops to `0.5726` on OOD abstract (`6.25%` top-1 on `3/4` cycles). |
+| `W10-11G` | `PK-003` | `82.73 s` | `<= 32 GiB` (`[00]` peak; `64`-centroid 8-gon codebook `128 B` + per-group scales) | `3.000 bpw` WHT64+8-gon PTQ: `Qwen3.5-4B` `KL=0.2187` (mid FFN-skip `8.37x` safer than early) vs `Llama-3-3B` cliff (`PPL 48.77->266.06`, `KL=1.6602`). *(Archived historical `Qwen2.5-7B-Instruct` entry in `PK-003 L5` is flagged pre-`<=4B`-cap, non-compliant with current `<=4B` policy, with no `Toggle-OFF=0.0` claim.)* |
+| `W10-11M` | `PK-001` | `143.60 s` | `<= 32 GiB` (`[00]` peak; `k=20` bases `144–267 KB`/pair vs global `5.2–22.0 MB`) | Flat English mazes (`N=100` anchors, `20` mazes/`10` unseen, `12x20` decisions): Global (`97.92%`) beats local `k=20` (`96.67%`, `Ville M_t=93.72..404.27`) except Llama-bound (`95.00%` vs `91.67%` mean); separate curved fixture at `6e4d21d92825` (`H_3=2.6131`) flips to `100%` local vs `40%` global. |
 
 ## Verification
 

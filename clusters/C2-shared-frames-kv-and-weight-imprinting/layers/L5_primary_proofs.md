@@ -42,11 +42,11 @@ Verified verbatim from `w10_11_E.json` (`sha256=1f56d70cacea0f02`, `Tesla V100-P
 ## 4. Proof C — Sealed Live-Silicon `W10-11F` (4-Model GPA) & `W10-11G` (`3.000 bpw` PTQ Knees)
 
 1. **`W10-11F` (`w10_11_F.json`, `sha256=8fe389b69d0ff022`, `k = 32`, `31.43 s`):** Across all `4` model triples (`Qwen3.5-0.8B`, `DeepHermes-3-Llama-3-3B-Preview`, `Qwen3.5-4B`, `Qwen2.5-7B-Instruct`), normalized 3-cycle holonomy spans **`H_3 = 0.0700..0.0855`**, in-domain 2-hop chains match direct cosine (`0.7531..0.8560` vs `0.7541..0.8582`), and 4-model GPA hits **`0.7563`** held-out factual cosine—yet drops sharply to **`0.5726`** on OOD abstract (`6.25%` chance top-1 on `3/4` cycles!).
-2. **`W10-11G` (`w10_11_G.json`, `sha256=6e2a21868b414218`, `82.73 s`, `3.000 bpw` WHT64+8-gon PTQ + 25% FFN-skip knees):**
-   - `Qwen3.5-4B` (`32L`): FP16 PPL `33.54` -> PTQ `45.46` (`KL = 0.2187`); 25% FFN-skip `delta_nll`: early **`+5.0296`**, mid **`+0.6006`** (`8.37x` safer!), late `+4.2414`.
-   - `Qwen3.5-0.8B` (`24L`): FP16 `50.90` -> PTQ `77.56` (`KL = 0.3432`); skips early `+2.2998`, mid `+0.8860`, late `+5.2309`.
-   - `Qwen2.5-7B-Instruct` (`28L`): FP16 `33.62` -> PTQ `49.29` (`KL = 0.4597`); skips early `+9.0586`, mid `+1.5106`, late `+5.6373`.
-   - `DeepHermes-3-Llama-3-3B-Preview` (`28L`): FP16 **`48.77`** -> PTQ **`266.06`** (**`KL = 1.6602`**, `7.59x` worse than `Qwen3.5-4B`!); skips early `+7.1040`, mid `+3.8568`, late `+3.2478`.
+2. **`W10-11G` (`w10_11_G.json`, `sha256=6e2a21868b414218`, `Tesla V100-PCIE-32GB`, `82.73 s`, peak VRAM `[00]` unlogged in sealed JSON, `3.000 bpw` WHT64+8-gon PTQ + 25% FFN-skip knees; `128 B` codebook + per-group scales):**
+   - `Qwen3.5-4B` (`32L`, `<= 4B` compliant): FP16 PPL `33.54` -> PTQ `45.46` (`KL = 0.2187`); 25% FFN-skip `delta_nll`: early **`+5.0296`**, mid **`+0.6006`** (`8.37x` safer!), late `+4.2414`.
+   - `Qwen3.5-0.8B` (`24L`, `<= 4B` compliant): FP16 `50.90` -> PTQ `77.56` (`KL = 0.3432`); skips early `+2.2998`, mid `+0.8860`, late `+5.2309`.
+   - `Qwen2.5-7B-Instruct` (`28L`) — **[ARCHIVED / PRE-4B-CAP HISTORICAL LOG ONLY — exceeds current `<= 4B` active-intervention ceiling; retained read-only for archival provenance with NO `Toggle-OFF = 0.0` verification claim; active Atlas weight/activation interventions are strictly scoped to `<= 4B` models with `> 4B` models kept frozen/read-only]**: FP16 `33.62` -> PTQ `49.29` (`KL = 0.4597`); skips early `+9.0586`, mid `+1.5106`, late `+5.6373`.
+   - `DeepHermes-3-Llama-3-3B-Preview` (`28L`, `<= 4B` compliant): FP16 **`48.77`** -> PTQ **`266.06`** (**`KL = 1.6602`**, `7.59x` worse than `Qwen3.5-4B`!); skips early `+7.1040`, mid `+3.8568`, late `+3.2478`.
 
 ## What We Cannot Say
 
